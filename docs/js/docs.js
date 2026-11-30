@@ -1,44 +1,55 @@
-
 (() => {
   const root = document.documentElement;
-  const saved = localStorage.getItem('laiw-docs-theme');
-  if (saved === 'light' || saved === 'dark') root.dataset.theme = saved;
+  const theme = document.querySelector(".theme-toggle");
+  const menu = document.querySelector(".menu-toggle");
+  const navigation = document.getElementById("primary-nav");
+  const system = window.matchMedia("(prefers-color-scheme: dark)");
+  const colorMeta = document.querySelector('meta[name="theme-color"]');
+  const key = "workbench-pages-theme";
+  let preference;
 
-  const themeBtn = document.querySelector('.theme-toggle');
-  if (themeBtn) {
-    themeBtn.addEventListener('click', () => {
-      const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-      root.dataset.theme = next;
-      localStorage.setItem('laiw-docs-theme', next);
-    });
+  try {
+    const saved = localStorage.getItem(key);
+    if (saved === "light" || saved === "dark") preference = saved;
+  } catch {
+    // The theme stays available when persistent storage is disabled.
   }
 
-  const menuBtn = document.querySelector('.menu-toggle');
-  const topbar = document.querySelector('.topbar');
-  const layout = document.querySelector('.docs-layout');
-  if (menuBtn && topbar) {
-    menuBtn.addEventListener('click', () => {
-      topbar.classList.toggle('nav-open');
-      if (layout) layout.classList.toggle('nav-side-open');
-    });
+  function applyTheme() {
+    const selected = preference ?? (system.matches ? "dark" : "light");
+    root.dataset.theme = selected;
+    theme.setAttribute("aria-pressed", String(selected === "dark"));
+    colorMeta.content = selected === "dark" ? "#101221" : "#f8f8f4";
   }
 
-  document.querySelectorAll('pre').forEach((pre) => {
-    const code = pre.querySelector('code');
-    if (!code) return;
-    const btn = document.createElement('button');
-    btn.className = 'copy-btn';
-    btn.type = 'button';
-    btn.textContent = 'Copy';
-    btn.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(code.innerText);
-        btn.textContent = 'Copied';
-        setTimeout(() => btn.textContent = 'Copy', 1200);
-      } catch {
-        btn.textContent = 'Select';
-      }
-    });
-    pre.appendChild(btn);
+  theme.addEventListener("click", () => {
+    preference = root.dataset.theme === "dark" ? "light" : "dark";
+    try {
+      localStorage.setItem(key, preference);
+    } catch {
+      // Continue using the preference for this page.
+    }
+    applyTheme();
   });
+  system.addEventListener("change", applyTheme);
+  applyTheme();
+
+  function setMenu(open) {
+    menu.setAttribute("aria-expanded", String(open));
+    navigation.classList.toggle("is-open", open);
+  }
+
+  menu.addEventListener("click", () => setMenu(menu.getAttribute("aria-expanded") !== "true"));
+  navigation.addEventListener("click", (event) => {
+    if (event.target.closest("a")) setMenu(false);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+      setMenu(false);
+      menu.focus();
+    }
+  });
+  theme.hidden = false;
+  menu.hidden = false;
+  root.classList.add("enhanced");
 })();

@@ -1,93 +1,194 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Premium documentation and tutorials for Local AI Workbench, a local-first LLM workbench powered by FastAPI and Ollama.">
-  <meta name="theme-color" content="#0a0d14">
-  <title>Local AI Workbench · Documentation</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Local AI Workbench is an independent local AI project for Windows. Chat with Ollama models, organize projects, and choose settings that fit your hardware.">
+  <meta name="theme-color" content="#f8f8f4">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Local AI Workbench">
+  <meta property="og:title" content="Local AI Workbench — Your AI. Your Hardware. Your Data.">
+  <meta property="og:description" content="Run local AI on your Windows PC with Ollama. Explore the workbench and prepare for V1.0.">
+  <meta property="og:url" content="https://imanojkumar.github.io/local-ai-workbench/">
+
+  <meta property="og:image" content="https://imanojkumar.github.io/local-ai-workbench/assets/social-preview.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Local AI Workbench branding and a synthetic conversation in the Windows Workbench preview.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.png" type="image/png" sizes="64x64">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://imanojkumar.github.io/local-ai-workbench/">
   <link rel="stylesheet" href="css/docs.css">
+  <script src="js/docs.js" defer></script>
+  <title>Local AI Workbench — Local AI with Ollama on Windows</title>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Local AI Workbench",
+  "url": "https://imanojkumar.github.io/local-ai-workbench/",
+  "description": "Independent local-first Windows workbench for Ollama. First stable release in preparation.",
+  "inLanguage": "en"
+}
+  </script>
 </head>
-<body class="home">
-  <div class="noise"></div>
-  
-<header class="topbar">
-  <a class="brand" href="index.html" aria-label="Local AI Workbench home">
-    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-<rect x="1" y="1" width="26" height="26" rx="8" fill="url(#g)" stroke="rgba(255,255,255,.18)"/>
-<path d="M8.2 18.2V9.8h3.2l2.6 4.2 2.6-4.2h3.2v8.4h-2.7v-4.4L14 18.6l-3.1-4.8v4.4H8.2Z" fill="white"/>
-<defs><linearGradient id="g" x1="3" y1="3" x2="25" y2="25" gradientUnits="userSpaceOnUse"><stop stop-color="#6D7CFF"/><stop offset="1" stop-color="#00C7A5"/></linearGradient></defs>
-</svg>
-    <span>Local AI Workbench</span><span class="version">v1.2</span>
-  </a>
-  <nav class="topnav" aria-label="Primary">
-    <a class="" href="getting-started.html">Docs</a>
-    <a class="" href="architecture.html">Architecture</a>
-    <a href="https://github.com/imanojkumar/local-ai-workbench" target="_blank" rel="noreferrer">GitHub ↗</a>
-  </nav>
-  <button class="theme-toggle" type="button" aria-label="Toggle theme" title="Toggle theme">
-    <span class="theme-icon">◐</span>
-  </button>
-  <button class="menu-toggle" type="button" aria-label="Open navigation">☰</button>
-</header>
-  <main>
-    <section class="hero">
-      <div class="hero-orb hero-orb-one"></div>
-      <div class="hero-orb hero-orb-two"></div>
-      <div class="hero-inner">
-        <div class="pill"><span class="pulse"></span> Local-first LLM engineering workspace</div>
-        <h1>Build. Run. Understand.<br><span>Local AI.</span></h1>
-        <p class="hero-copy">A polished learning and experimentation workbench built with Vanilla JavaScript, FastAPI and Ollama - designed to grow into RAG, tools and agentic workflows.</p>
-        <div class="hero-actions">
-          <a class="btn primary" href="getting-started.html">Start the tutorial <span>→</span></a>
-          <a class="btn secondary" href="https://github.com/imanojkumar/local-ai-workbench" target="_blank" rel="noreferrer">View GitHub <span>↗</span></a>
-        </div>
-        <div class="architecture-strip">
-          <span>Vanilla JS</span><i>→</i><span>FastAPI</span><i>→</i><span>Ollama</span><i>→</i><span>Local LLM</span>
-        </div>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell topbar">
+      <a class="brand" href="./" aria-label="Local AI Workbench home">
+        <span class="brand-mark" aria-hidden="true"></span><span>Local AI <strong>Workbench</strong></span>
+      </a>
+      <nav id="primary-nav" class="topnav" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#hardware">Hardware</a>
+        <a href="guide.html">Docs</a>
+        <a href="#resources">Project</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" hidden></button>
+        <a class="button button-small header-cta" href="#download">Editions</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" hidden>Menu</button>
       </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="hero shell" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="signal" aria-hidden="true"></span> For Windows x64 <span aria-hidden="true">/</span> Powered by Ollama</p>
+        <h1 id="hero-title">Your AI.<br> Your Hardware.<br> <span>Your Data.</span></h1>
+        <p class="lede">A local AI workbench for your Windows PC. Chat, organize your work into projects, and choose models that fit the hardware you already have.</p>
+        <div class="actions">
+          <a class="button" href="#download">Explore editions <span aria-hidden="true">↓</span></a>
+          <a class="button button-secondary" href="guide.html">Read the Quick Start <span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="release-note"><span aria-hidden="true"></span> Preparing the first stable release, V1.0. Public downloads are unavailable.</p>
+      </div>
+      <figure class="hero-figure">
+        <div class="hero-screen">
+          <div class="window-caption" aria-hidden="true"><span class="window-dots"></span><span>Local AI Workbench</span></div>
+          <img src="assets/workbench-chat.png" alt="Workbench chat with a project sidebar and a synthetic field survey checklist." width="1280" height="760" fetchpriority="high">
+        </div>
+        <figcaption>Workbench chat preview using synthetic conversations.</figcaption>
+      </figure>
     </section>
 
-    <section class="section home-section">
+    <div class="feature-strip">
+      <div class="shell strip-content">
+        <span><i class="line-icon line-icon-device" aria-hidden="true"></i> Local inference</span>
+        <span><i class="line-icon line-icon-folder" aria-hidden="true"></i> Browser-local workspace</span>
+        <span><i class="line-icon line-icon-sliders" aria-hidden="true"></i> Model and hardware guidance</span>
+      </div>
+    </div>
+
+    <section class="shell section" id="features" aria-labelledby="features-title">
       <div class="section-heading">
-        <div><span class="eyebrow">DOCUMENTATION</span><h2>Everything you need to get started</h2></div>
-        <p>Focused guides for running, understanding and extending the workbench.</p>
+        <p class="eyebrow">Features</p>
+        <h2 id="features-title">One place for local AI.</h2>
+        <p>Work with Ollama from a browser on the same PC. Keep model selection, conversations and settings within reach.</p>
       </div>
-
-      <div class="card-grid">
-        <a class="feature-card" href="getting-started.html"><span class="card-icon">↗</span><div><span class="card-kicker">01</span><h3>Getting Started</h3><p>Install prerequisites, verify Ollama and launch the workbench.</p></div><span class="card-arrow">→</span></a>
-        <a class="feature-card" href="using-chat.html"><span class="card-icon">◌</span><div><span class="card-kicker">02</span><h3>Using Chat</h3><p>Stream local responses with Markdown, lifecycle timing, saved history, pins and projects.</p></div><span class="card-arrow">→</span></a>
-        <a class="feature-card" href="model-library.html"><span class="card-icon">⬡</span><div><span class="card-kicker">03</span><h3>Model Library</h3><p>Discover Ollama model families, variants, sizes and local installs.</p></div><span class="card-arrow">→</span></a>
-        <a class="feature-card" href="architecture.html"><span class="card-icon">⌘</span><div><span class="card-kicker">04</span><h3>Architecture</h3><p>Understand the UI → API → service → Ollama separation.</p></div><span class="card-arrow">→</span></a>
-        <a class="feature-card" href="development.html"><span class="card-icon">◇</span><div><span class="card-kicker">05</span><h3>Development</h3><p>Use VS Code, Git and a disciplined local development workflow.</p></div><span class="card-arrow">→</span></a>
-        <a class="feature-card" href="limitations.html"><span class="card-icon">!</span><div><span class="card-kicker">06</span><h3>Limitations</h3><p>Know the current V1.2 boundaries before extending or deploying.</p></div><span class="card-arrow">→</span></a>
+      <div class="features-grid">
+        <article class="model-card">
+          <div class="model-copy">
+            <h3>Find the right model</h3>
+            <p>Browse your installed models and use Hardware Advisor to compare memory, storage and context trade-offs. Review each download before it starts.</p>
+          </div>
+          <figure>
+            <img src="assets/workbench-models.png" alt="Workbench Model Library in dark mode with synthetic installed model entries." width="1280" height="760" loading="lazy">
+            <figcaption>Synthetic Model Library preview</figcaption>
+          </figure>
+        </article>
+        <div class="feature-stack">
+          <article class="detail-card">
+            <span class="card-symbol" aria-hidden="true">▤</span>
+            <h3>Chat and organize</h3>
+            <p>Stream Markdown responses, stop generation while keeping partial text, and group related chats in projects.</p>
+          </article>
+          <article class="detail-card">
+            <span class="card-symbol" aria-hidden="true">≋</span>
+            <h3>Tune inference</h3>
+            <p>Use runtime defaults or adjust context, temperature and response limits for your model and machine.</p>
+          </article>
+          <article class="detail-card">
+            <span class="card-symbol" aria-hidden="true">◎</span>
+            <h3>Reuse your local runtime</h3>
+            <p>Connect to a compatible running Ollama instance. Use the Windows tray to open Workbench and check its status.</p>
+          </article>
+        </div>
       </div>
     </section>
 
-    <section class="section showcase">
-      <div class="showcase-copy">
-        <span class="eyebrow">ARCHITECTURE</span>
-        <h2>Simple by design.<br>Extensible by architecture.</h2>
-        <p>The browser never needs to own model-runtime logic. FastAPI creates a clean application boundary for the capabilities that come next.</p>
-        <a class="text-link" href="architecture.html">Explore architecture →</a>
-      </div>
-      <div class="flow-panel">
-        <div class="flow-node"><small>01</small><strong>WebUI</strong><span>HTML · CSS · JS</span></div>
-        <div class="flow-line"></div>
-        <div class="flow-node"><small>02</small><strong>FastAPI</strong><span>API boundary</span></div>
-        <div class="flow-line"></div>
-        <div class="flow-node"><small>03</small><strong>Ollama</strong><span>Local runtime</span></div>
-        <div class="flow-line"></div>
-        <div class="flow-node accent"><small>04</small><strong>LLM</strong><span>Your model</span></div>
+    <section class="hardware" id="hardware" aria-labelledby="hardware-title">
+      <div class="shell hardware-grid">
+        <div>
+          <p class="eyebrow">Hardware requirements</p>
+          <h2 id="hardware-title">Start with the PC you have.</h2>
+          <p>Model size and context affect memory use, disk space and response speed. Use the Hardware Advisor’s estimates as a starting point.</p>
+          <a class="text-link" href="guide.html#requirements">Read the hardware guide <span aria-hidden="true">↗</span></a>
+        </div>
+        <dl>
+          <div><dt>Operating system</dt><dd>Windows 11 x64 is the primary target. Windows 10 support is conditional on qualification.</dd></div>
+          <div><dt>Runtime</dt><dd>A compatible local Ollama installation and a model suited to your PC.</dd></div>
+          <div><dt>Memory and storage</dt><dd>Allow room for the model and its context in RAM or VRAM, plus free disk space for model files. A supported GPU can improve speed.</dd></div>
+        </dl>
       </div>
     </section>
 
-    <footer class="site-footer">
-      <span>Local AI Workbench <b>v1.2</b></span>
-      <span>Local-first · Model-agnostic · Extensible</span>
-      <a href="https://github.com/imanojkumar/local-ai-workbench" target="_blank" rel="noreferrer">GitHub ↗</a>
-    </footer>
+    <section class="shell section" id="download" aria-labelledby="download-title">
+      <div class="section-heading download-heading">
+        <div>
+          <p class="eyebrow">Editions</p>
+          <h2 id="download-title">Get Workbench.</h2>
+        </div>
+        <p>Both Windows x64 editions are awaiting release approval. Check the official release page for approved downloads and checksums.</p>
+      </div>
+      <div class="edition-grid">
+        <article class="edition-card">
+          <div class="edition-header"><span class="edition-type" aria-hidden="true">EXE</span><span class="availability">Unavailable</span></div>
+          <h3>Windows installer</h3>
+          <p>Per-user setup with Start menu integration and a Windows uninstall entry.</p>
+          <a class="text-link" href="guide.html#installer">Installer guide <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="edition-card">
+          <div class="edition-header"><span class="edition-type" aria-hidden="true">ZIP</span><span class="availability">Unavailable</span></div>
+          <h3>Portable edition</h3>
+          <p>Extract to a writable folder and launch Workbench without running an installer.</p>
+          <a class="text-link" href="guide.html#portable">Portable guide <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+      <p class="release-links"><a href="https://github.com/imanojkumar/local-ai-workbench/releases">Official releases <span aria-hidden="true">↗</span></a><a href="signing-policy.html">Code signing policy <span aria-hidden="true">↗</span></a></p>
+    </section>
+
+    <section class="project-section" id="resources" aria-labelledby="resources-title">
+      <div class="shell section">
+        <div class="section-heading">
+          <p class="eyebrow">Independent project</p>
+          <h2 id="resources-title">Docs, support and the roadmap.</h2>
+          <p>Local AI Workbench is an independent project preparing its first official public release.</p>
+        </div>
+        <div class="resource-grid">
+          <article><h3>Documentation</h3><p>Get set up and troubleshoot the Workbench, the tray and Ollama.</p><a class="text-link" href="guide.html">Quick Start <span aria-hidden="true">↗</span></a></article>
+          <article><h3>Privacy</h3><p>Chats and projects stay in the browser profile you use on your PC.</p><a class="text-link" href="project.html#privacy">Privacy policy <span aria-hidden="true">↗</span></a></article>
+          <article><h3>Security</h3><p>Find advisory information, download verification steps and a reporting route.</p><a class="text-link" href="project.html#security">Security guidance <span aria-hidden="true">↗</span></a></article>
+          <article><h3>Roadmap</h3><p>V1.0 focuses on Windows release qualification. V1.1 plans the opt-in Update &amp; Security Centre.</p><a class="text-link" href="project.html#roadmap">View the roadmap <span aria-hidden="true">↗</span></a></article>
+          <article><h3>Support</h3><p>Find troubleshooting steps and learn what to include in a support request.</p><a class="text-link" href="project.html#support">Get help <span aria-hidden="true">↗</span></a></article>
+          <article><h3>Contribute</h3><p>Help with Windows testing, documentation or feedback.</p><a class="text-link" href="project.html#contribute">Ways to contribute <span aria-hidden="true">↗</span></a></article>
+        </div>
+      </div>
+    </section>
   </main>
-  <script src="js/docs.js"></script>
+  <footer class="site-footer">
+    <div class="shell footer-content">
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span><span>Local AI <strong>Workbench</strong></span></a>
+      <nav aria-label="Footer">
+        <a href="project.html#privacy">Privacy</a>
+        <a href="project.html#security">Security</a>
+        <a href="signing-policy.html">Code signing policy</a>
+        <a href="https://github.com/imanojkumar/local-ai-workbench">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>

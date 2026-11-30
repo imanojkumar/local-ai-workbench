@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How Local AI Workbench will review releases and how to verify an approved download.">
+  <meta name="theme-color" content="#f8f8f4">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Local AI Workbench">
+  <meta property="og:title" content="Code signing policy — Local AI Workbench">
+  <meta property="og:description" content="How Local AI Workbench will review releases and how to verify an approved download.">
+  <meta property="og:url" content="https://imanojkumar.github.io/local-ai-workbench/signing-policy.html">
+
+  <meta property="og:image" content="https://imanojkumar.github.io/local-ai-workbench/assets/social-preview.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Local AI Workbench branding and a synthetic conversation in the Windows Workbench preview.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.png" type="image/png" sizes="64x64">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://imanojkumar.github.io/local-ai-workbench/signing-policy.html">
+  <link rel="stylesheet" href="css/docs.css">
+  <script src="js/docs.js" defer></script>
+  <title>Code signing policy — Local AI Workbench</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell topbar">
+      <a class="brand" href="./" aria-label="Local AI Workbench home"><span class="brand-mark" aria-hidden="true"></span><span>Local AI <strong>Workbench</strong></span></a>
+      <nav id="primary-nav" class="topnav" aria-label="Primary">
+        <a href="./#features">Features</a>
+        <a href="guide.html">Docs</a>
+        <a href="project.html">Project</a>
+        <a href="./#download">Editions</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" hidden></button>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" hidden>Menu</button>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="docs-hero">
+      <div class="shell">
+        <h1>Code signing policy</h1>
+        <p class="lede">How Local AI Workbench will review releases and how to verify an approved download.</p>
+      </div>
+    </div>
+    <div class="shell docs-layout">
+      <nav class="docs-nav" aria-label="On this page">
+      <a href="#status">Signing status</a>
+      <a href="#verify">Verify an approved download</a>
+      <a href="#privacy">Privacy and reporting</a>
+      </nav>
+      <article class="prose">
+      <section id="status" aria-labelledby="status-title">
+        <h2 id="status-title">Signing status</h2>
+        <p>SignPath Foundation is the preferred proposed certificate provider. Provider eligibility and public release approval are pending. Public installer and portable downloads are unavailable.</p>
+        <p>The project’s release process calls for review of the exact source commit, trusted build provenance and artifact hashes. Only reviewed Workbench-owned executables and approved installer outputs are eligible for project signing. Bundled upstream signatures are preserved. The project will publish the approved signer and signing roles before public distribution.</p>
+      </section>
+      <section id="verify" aria-labelledby="verify-title">
+        <h2 id="verify-title">Verify an approved download</h2>
+        <ol><li>Find the artifact, expected SHA-256 and publisher details on the <a href="https://github.com/imanojkumar/local-ai-workbench/releases">official release page</a>.</li><li>Run <code>Get-FileHash -Algorithm SHA256 &lt;file&gt;</code> in PowerShell and compare the full digest with the published value.</li><li>For a signed executable, check <code>Get-AuthenticodeSignature &lt;file&gt;</code> or Windows file properties. Confirm that Windows trusts the signature and the signer matches the release. Verify the ZIP hash before extracting the portable edition, then check the signed Workbench executables.</li><li>Stop if the hash, publisher or trust status differs from the release record.</li></ol>
+      </section>
+      <section id="privacy" aria-labelledby="privacy-title">
+        <h2 id="privacy-title">Privacy and reporting</h2>
+        <p>Read the <a href="project.html#privacy">Privacy policy</a> and <a href="project.html#security">Security guidance</a> for network behavior and reporting.</p>
+      </section>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-content">
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span><span>Local AI <strong>Workbench</strong></span></a>
+      <nav aria-label="Footer"><a href="project.html#privacy">Privacy</a><a href="project.html#security">Security</a><a href="signing-policy.html">Code signing policy</a><a href="https://github.com/imanojkumar/local-ai-workbench">GitHub <span aria-hidden="true">↗</span></a></nav>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Prepare a Windows PC, choose an edition and connect your local Ollama runtime.">
+  <meta name="theme-color" content="#f8f8f4">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Local AI Workbench">
+  <meta property="og:title" content="Quick Start — Local AI Workbench">
+  <meta property="og:description" content="Prepare a Windows PC, choose an edition and connect your local Ollama runtime.">
+  <meta property="og:url" content="https://imanojkumar.github.io/local-ai-workbench/guide.html">
+
+  <meta property="og:image" content="https://imanojkumar.github.io/local-ai-workbench/assets/social-preview.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Local AI Workbench branding and a synthetic conversation in the Windows Workbench preview.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.png" type="image/png" sizes="64x64">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://imanojkumar.github.io/local-ai-workbench/guide.html">
+  <link rel="stylesheet" href="css/docs.css">
+  <script src="js/docs.js" defer></script>
+  <title>Quick Start — Local AI Workbench</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell topbar">
+      <a class="brand" href="./" aria-label="Local AI Workbench home"><span class="brand-mark" aria-hidden="true"></span><span>Local AI <strong>Workbench</strong></span></a>
+      <nav id="primary-nav" class="topnav" aria-label="Primary">
+        <a href="./#features">Features</a>
+        <a href="guide.html" aria-current="page">Docs</a>
+        <a href="project.html">Project</a>
+        <a href="./#download">Editions</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" hidden></button>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" hidden>Menu</button>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="docs-hero">
+      <div class="shell">
+        <h1>Quick Start</h1>
+        <p class="lede">Prepare a Windows PC, choose an edition and connect your local Ollama runtime.</p>
+      </div>
+    </div>
+    <div class="shell docs-layout">
+      <nav class="docs-nav" aria-label="On this page">
+      <a href="#requirements">Hardware and runtime</a>
+      <a href="#installer">Windows installer</a>
+      <a href="#portable">Portable edition</a>
+      <a href="#ollama">Connect Ollama</a>
+      <a href="#maintenance">Troubleshooting and removal</a>
+      </nav>
+      <article class="prose">
+      <section id="requirements" aria-labelledby="requirements-title">
+        <h2 id="requirements-title">Hardware and runtime</h2>
+        <p class="callout">Public V1.0 downloads are unavailable while release qualification is underway.</p>
+        <p>Windows 11 x64 is the primary target. Windows 10 remains conditional on qualification. Workbench packages its own application runtime. Local inference needs a compatible Ollama runtime plus a suitable local model. The initial support scope is Windows x64. Check the stable release notes for the Ollama versions qualified for that build.</p>
+        <ul><li><strong>RAM and VRAM.</strong> Choose a model size and context that fit your available memory. A supported GPU can improve speed. Ollama may use CPU when GPU resources are unavailable.</li><li><strong>Disk space.</strong> Allow room for Workbench and for separate model files. Check the estimated download size and free space before choosing a model.</li><li><strong>Network.</strong> Downloading installers or models and fetching public catalogue information require network access. Local chat with an installed model can run offline.</li></ul>
+      </section>
+      <section id="installer" aria-labelledby="installer-title">
+        <h2 id="installer-title">Windows installer</h2>
+        <ol><li>After release approval, get Setup.exe and the published checksums from <a href="https://github.com/imanojkumar/local-ai-workbench/releases">official releases</a>. <a href="signing-policy.html#verify">Verify the file</a> before opening it.</li><li>Run the installer for your Windows user and select a writable folder on a fixed local drive. Review the destination and optional shortcut.</li><li>Open Local AI Workbench from Start or the tray. It opens a browser at <code>http://127.0.0.1:8000</code>.</li></ol>
+      </section>
+      <section id="portable" aria-labelledby="portable-title">
+        <h2 id="portable-title">Portable edition</h2>
+        <ol><li>After release approval, verify the official ZIP and extract it to a new writable folder.</li><li>Keep the extracted files together. Launch <code>LocalAIWorkbench.exe</code> from that folder.</li><li>Exit through the tray before moving or replacing the portable folder. Keep a tested backup for recovery.</li></ol>
+      </section>
+      <section id="ollama" aria-labelledby="ollama-title">
+        <h2 id="ollama-title">Connect Ollama</h2>
+        <p>Open <strong>Setup &amp; hardware</strong> to reuse a compatible local Ollama instance or review the optional official Ollama acquisition before starting it. Use <strong>Hardware Advisor</strong> to compare model and context requirements and <strong>Model Library</strong> to choose a model. Review the exact tag, size estimate and storage destination before approving a download.</p>
+        <p>Consult <a href="https://docs.ollama.com/windows">Ollama’s Windows guide</a> for upstream requirements. Existing independently managed instances and their model storage stay under their operator’s control.</p>
+      </section>
+      <section id="maintenance" aria-labelledby="maintenance-title">
+        <h2 id="maintenance-title">Troubleshooting and removal</h2>
+        <dl><dt>Workbench will not open</dt><dd>Open <strong>View Logs</strong> from the tray. If port 8000 is in use, identify the process before changing anything.</dd><dt>Workbench is ready but Ollama is unavailable</dt><dd>Check <strong>Setup &amp; hardware</strong> for the configured loopback address and runtime status.</dd><dt>Chats are missing</dt><dd>Use the original browser profile and <code>http://127.0.0.1:8000</code>. Browser-local data is scoped to both the profile and the exact address.</dd></dl>
+        <p>Exit through the tray before removing the app. Use Windows Installed apps for the installer edition. To remove portable application files, delete the extracted application folder after backing up anything you stored there. Manage browser data and Ollama model files separately. Follow the release-specific recovery instructions before a version change.</p>
+      </section>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-content">
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span><span>Local AI <strong>Workbench</strong></span></a>
+      <nav aria-label="Footer"><a href="project.html#privacy">Privacy</a><a href="project.html#security">Security</a><a href="signing-policy.html">Code signing policy</a><a href="https://github.com/imanojkumar/local-ai-workbench">GitHub <span aria-hidden="true">↗</span></a></nav>
+    </div>
+  </footer>
+</body>
+</html>

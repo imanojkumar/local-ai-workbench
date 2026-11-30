@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Privacy, security, roadmap and ways to help Local AI Workbench.">
+  <meta name="theme-color" content="#f8f8f4">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Local AI Workbench">
+  <meta property="og:title" content="About the project — Local AI Workbench">
+  <meta property="og:description" content="Privacy, security, roadmap and ways to help Local AI Workbench.">
+  <meta property="og:url" content="https://imanojkumar.github.io/local-ai-workbench/project.html">
+
+  <meta property="og:image" content="https://imanojkumar.github.io/local-ai-workbench/assets/social-preview.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Local AI Workbench branding and a synthetic conversation in the Windows Workbench preview.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.png" type="image/png" sizes="64x64">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://imanojkumar.github.io/local-ai-workbench/project.html">
+  <link rel="stylesheet" href="css/docs.css">
+  <script src="js/docs.js" defer></script>
+  <title>About the project — Local AI Workbench</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell topbar">
+      <a class="brand" href="./" aria-label="Local AI Workbench home"><span class="brand-mark" aria-hidden="true"></span><span>Local AI <strong>Workbench</strong></span></a>
+      <nav id="primary-nav" class="topnav" aria-label="Primary">
+        <a href="./#features">Features</a>
+        <a href="guide.html">Docs</a>
+        <a href="project.html" aria-current="page">Project</a>
+        <a href="./#download">Editions</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" hidden></button>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" hidden>Menu</button>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="docs-hero">
+      <div class="shell">
+        <h1>About the project</h1>
+        <p class="lede">Privacy, security, roadmap and ways to help Local AI Workbench.</p>
+      </div>
+    </div>
+    <div class="shell docs-layout">
+      <nav class="docs-nav" aria-label="On this page">
+      <a href="#privacy">Privacy</a>
+      <a href="#security">Security</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="#support">Support</a>
+      <a href="#contribute">Contribute</a>
+      </nav>
+      <article class="prose">
+      <section id="privacy" aria-labelledby="privacy-title">
+        <h2 id="privacy-title">Privacy</h2>
+        <p>Workbench runs inference through Ollama on the same PC. Chats, projects and preferences are stored in the browser profile at the Workbench address. Workbench requires no account and sends no telemetry.</p>
+        <p>Explicit catalogue searches, official prerequisite acquisition and model downloads contact their respective services. Those requests are subject to the service’s own privacy policy. The project website stores the selected appearance preference in your browser. It uses no third-party analytics or advertising scripts. GitHub hosts the site and applies its own privacy terms.</p>
+        <p><a href="https://ollama.com/privacy">Ollama privacy policy</a> · <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a></p>
+      </section>
+      <section id="security" aria-labelledby="security-title">
+        <h2 id="security-title">Security</h2>
+        <p>Workbench serves its application on loopback. It checks the request origin and session before sensitive local actions and asks for explicit confirmation before a model download. Use official releases and compare published checksums and publisher details before launching software.</p>
+        <p>V1.0 provides manual access to <a href="https://github.com/imanojkumar/local-ai-workbench/releases">official releases</a> and <a href="https://github.com/imanojkumar/local-ai-workbench/security/advisories">published security advisories</a>. See the <a href="signing-policy.html">Code signing policy</a> for download verification.</p>
+        <p>Use GitHub’s private vulnerability reporting when available. Keep security details, logs and personal data out of public issues. A verified private intake route remains a release-readiness item.</p>
+      </section>
+      <section id="roadmap" aria-labelledby="roadmap-title">
+        <h2 id="roadmap-title">Roadmap</h2>
+        <p><strong>V1.0</strong> focuses on qualifying the Windows installer and portable edition, including native install, rollback, privacy and artifact integrity.</p>
+        <p><strong>V1.1</strong> plans the Update &amp; Security Centre after V1.0 production acceptance. The proposal includes manual and opt-in scheduled checks, installed-version advisories, Ollama compatibility notices and cryptographic verification. Download and installation remain user-initiated.</p>
+      </section>
+      <section id="support" aria-labelledby="support-title">
+        <h2 id="support-title">Support</h2>
+        <p>Start with the <a href="guide.html#maintenance">troubleshooting guide</a>. For a general issue, include the Workbench version, Windows version and architecture, edition, Ollama version and a minimal description of the behavior. Use synthetic prompts or projects when reporting chat problems.</p>
+        <p><a href="https://github.com/imanojkumar/local-ai-workbench/issues">Browse or open a GitHub issue</a></p>
+      </section>
+      <section id="contribute" aria-labelledby="contribute-title">
+        <h2 id="contribute-title">Contribute</h2>
+        <p>Local AI Workbench is an independent project preparing its first official public release. Useful contributions include reproducible bug reports, Windows compatibility observations, documentation feedback and small, well-scoped proposals. Check the project repository for its current contribution and licensing terms.</p>
+        <p><a href="https://github.com/imanojkumar/local-ai-workbench">Visit the project repository</a></p>
+      </section>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-content">
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span><span>Local AI <strong>Workbench</strong></span></a>
+      <nav aria-label="Footer"><a href="project.html#privacy">Privacy</a><a href="project.html#security">Security</a><a href="signing-policy.html">Code signing policy</a><a href="https://github.com/imanojkumar/local-ai-workbench">GitHub <span aria-hidden="true">↗</span></a></nav>
+    </div>
+  </footer>
+</body>
+</html>
