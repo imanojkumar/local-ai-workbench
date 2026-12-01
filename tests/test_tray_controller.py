@@ -215,7 +215,7 @@ def test_transient_health_failure_uses_recent_recognized_state(tmp_path, logger)
 
     assert delayed.workbench_state == "running_external"
     assert delayed.workbench_label == "Workbench: Running (health delayed)"
-    assert delayed.ollama_label == "Ollama: Connected — external"
+    assert delayed.ollama_label == "Ollama: Connected - external"
     assert delayed.can_restart_ollama is False
 
     clock.now = 7.0
@@ -308,7 +308,7 @@ def test_external_and_managed_ollama_are_labeled_and_gated(tmp_path, logger):
     app = controller(tmp_path, logger, api, port_in_use=lambda: True)
 
     external = app.snapshot()
-    assert external.ollama_label == "Ollama: Connected — external"
+    assert external.ollama_label == "Ollama: Connected - external"
     assert external.can_restart_ollama is False
     assert "externally managed" in external.detail
 
@@ -316,7 +316,7 @@ def test_external_and_managed_ollama_are_labeled_and_gated(tmp_path, logger):
         ollama_state="connected", ollama_owned=True, can_restart=True
     )
     managed = app.snapshot()
-    assert managed.ollama_label == "Ollama: Connected — managed"
+    assert managed.ollama_label == "Ollama: Connected - managed"
     assert managed.can_restart_ollama is True
 
 

@@ -163,7 +163,7 @@
       card.append(label,
         make('small', [entry.id, entry.parameters + ' parameters', entry.quantization,
           entry.installed_bytes != null ? bytes(entry.installed_bytes) + ' installed size' : bytes(entry.bytes, true) + ' download estimate'].join(' · ')),
-        make('small', labels[entry.suitability] + ' · ' + bytes(entry.estimated_memory.lower_bytes) + '–' +
+        make('small', labels[entry.suitability] + ' · ' + bytes(entry.estimated_memory.lower_bytes) + ' - ' +
           bytes(entry.estimated_memory.upper_bytes) + ' estimated memory · ' + entry.relative_performance),
         make('small', entry.installed ? 'Available in the detected Ollama inventory' : bytes(entry.suggested_free_bytes) + ' suggested free model-drive space for a new download'),
         make('p', entry.use + '. ' + entry.reason), source);

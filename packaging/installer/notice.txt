@@ -1,4 +1,4 @@
-Local AI Workbench — Windows installer candidate
+Local AI Workbench - Windows installer candidate
 
 This prerelease installs the Workbench for the current Windows user and adds its Start Menu shortcut. Use the optional first-run setup to configure Ollama and select local models.
 

@@ -29,7 +29,7 @@
     },
     ".github/workflows/verify.yml": {
       "SPDX-License-Identifier": "Apache-2.0",
-      "sha256": "49f222e7bc83e3d115167f1972e71d0375e7c28766c8f3f1d4001086f51e414d"
+      "sha256": "13604ef9c84c4ead69e604a8db8b461ba9a35e6a1f68a8829b1d81a74a4d7bc6"
     },
     ".gitignore": {
       "SPDX-License-Identifier": "Apache-2.0",
@@ -41,7 +41,7 @@
     },
     "CHANGELOG.md": {
       "SPDX-License-Identifier": "Apache-2.0",
-      "sha256": "b3fc3e03dc9b370484ddbdd45e468e649339123e5516221148fabc2e270fc957"
+      "sha256": "d30735a5ac969a78373015ad5d858b07aa9cd0ecdd8d97e274742117ae04fc9e"
     },
     "CODE_OF_CONDUCT.md": {
       "SPDX-License-Identifier": "Apache-2.0",
@@ -49,7 +49,7 @@
     },
     "CONTRIBUTING.md": {
       "SPDX-License-Identifier": "Apache-2.0",
-      "sha256": "d58cf7c77ec75b4e46c7f1a553724df84be660e2bbdfc16be5bd70f6daa01387"
+      "sha256": "41e8fd57407122621093e80fc201b5c20218c848cbd945198b5e258c03ee141b"
     },
     "PRIVACY.md": {
       "SPDX-License-Identifier": "Apache-2.0",
@@ -145,7 +145,7 @@
     },
     "frontend/index.html": {
       "SPDX-License-Identifier": "Apache-2.0",
-      "sha256": "5541c3a092b518d25da200d399b1910bf830fa2a658b5df0bf940b0eb58ea4c0"
+      "sha256": "a6ed2ef42db510415943a1b72c6219dbe441730805ea594a65a1f6812433bdcf"
     },
     "frontend/js/app.js": {
       "SPDX-License-Identifier": "Apache-2.0",
@@ -153,7 +153,7 @@
     },
     "frontend/js/setup.js": {
       "SPDX-License-Identifier": "Apache-2.0",
-      "sha256": "4a6de1e60ff6c00682de29586b9e7586a9567dd8a1cea5850869330faea9cf44"
+      "sha256": "3d2420f611331ce7a3bd81ad4cce879159ebddbb5bca7be5be500e019dc7eda5"
     },
     "launcher/__init__.py": {
       "SPDX-License-Identifier": "Apache-2.0",
@@ -169,7 +169,7 @@
     },
     "launcher/controller.py": {
       "SPDX-License-Identifier": "Apache-2.0",
-      "sha256": "54c9b151a33bb397b86422d5cb9f32423a0df67a7d85e0452378a97aa8312942"
+      "sha256": "10954d6045c986c3abdc8a771e252fb9b6247c1d7832b7da48f1b022c69bcf13"
     },
     "launcher/logging_config.py": {
       "SPDX-License-Identifier": "Apache-2.0",
@@ -221,7 +221,7 @@
     },
     "packaging/installer/notice.txt": {
       "SPDX-License-Identifier": "Apache-2.0",
-      "sha256": "11e337519fe5b79023929e61e5d29d61602293f7ef652b1cef786a97fe78ae7d"
+      "sha256": "7e47dfd039be7645829bb29718803110ad81aa9d5d875ba62508ff71223ecef8"
     },
     "packaging/model-catalogue.v1.json": {
       "SPDX-License-Identifier": "Apache-2.0",
@@ -249,7 +249,7 @@
     },
     "product-docs/quick-start/index.html": {
       "SPDX-License-Identifier": "Apache-2.0",
-      "sha256": "652f1fb8f62004e9c216e35a8e77493a157df7985cc3a6626f3ad6a267a6c57a"
+      "sha256": "0fc385faa13850c2a5b5290672c5422e4421343af521beeffffcce95cec1b042"
     },
     "product-docs/quick-start/quick-start.css": {
       "SPDX-License-Identifier": "Apache-2.0",
@@ -393,7 +393,7 @@
     },
     "tests/test_tray_controller.py": {
       "SPDX-License-Identifier": "Apache-2.0",
-      "sha256": "cd5eda2934a481e33fc5caa2be9a0fa756040294731dcb5ce5d98cc249f9249b"
+      "sha256": "b5368d5d1630ad1ba5aa272523f9bbe78b1090d9f33774c0e69c1c94395f6b22"
     },
     "tests/test_v16_setup.py": {
       "SPDX-License-Identifier": "Apache-2.0",

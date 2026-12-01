@@ -296,8 +296,8 @@ class WorkbenchController:
                 "managed" if ollama_owned else "external"
             )
             connected_labels = {
-                "connected": f"Ollama: Connected — {management}",
-                "no_models": f"Ollama: Connected — {management} (no models)",
+                "connected": f"Ollama: Connected - {management}",
+                "no_models": f"Ollama: Connected - {management} (no models)",
             }
             labels = {
                 "starting": "Ollama: Starting",
@@ -350,7 +350,7 @@ class WorkbenchController:
         state = "error" if self._last_error else "stopped"
         return RuntimeSnapshot(
             state,
-            "Workbench: Error — View Logs" if self._last_error else "Workbench: Stopped",
+            "Workbench: Error - View Logs" if self._last_error else "Workbench: Stopped",
             "unknown",
             "Ollama: Unknown",
             False,
