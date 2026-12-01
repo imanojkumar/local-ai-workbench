@@ -4,6 +4,10 @@ Propose focused improvements with reproducible behavior and redacted synthetic e
 
 To contribute, create a topic branch, follow [BUILD.md](BUILD.md), and open a review with the problem, relevant behavior and verification. Keep commit messages specific. Use the private route in [SECURITY.md](SECURITY.md) for security disclosures.
 
-The proposed inbound policy is Developer Certificate of Origin 1.1, pending owner approval. Once activated, contributors certify their right to submit each contribution using `git commit -s`. Disclose relevant upstream, employer, client, AI-assisted or asset rights and provide source or licence references. Include only material you are authorised to contribute. [DCO 1.1](https://developercertificate.org/).
+## Developer Certificate of Origin
+
+Developer Certificate of Origin 1.1 applies to future project contributions. Sign off each contribution commit with `git commit -s` (`git commit --signoff`). The public `Signed-off-by` line records your name and email address and certifies that you may submit that contribution under its applicable terms.
+
+Include only material you are authorised to contribute. Disclose relevant third-party material or AI assistance and include upstream sources, licences and required notices where applicable. Resolve employer, client and asset permissions before submitting. Keep private documents and contact details out of the contribution itself. [DCO 1.1](https://developercertificate.org/).
 
 Read the [code of conduct](CODE_OF_CONDUCT.md).

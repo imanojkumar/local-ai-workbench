@@ -21,4 +21,10 @@ Workbench connects only to a local Ollama endpoint. Source checks cover Ollama 0
 
 Use `http://127.0.0.1:8000` consistently for browser-local workspace data. Workbench restricts API calls to the local UI and tray controller. Local inference, catalogue browsing, approved acquisition and external links have different network boundaries. [Privacy](PRIVACY.md) · [Security](SECURITY.md).
 
-Start with [BUILD.md](BUILD.md) to set up and test from source. See [CONTRIBUTING.md](CONTRIBUTING.md) for development and the proposed contribution process. [Roadmap](ROADMAP.md) describes upcoming qualification work. Third-party libraries, Ollama, and model variants have their own terms. The proposed first-party source licence is subject to approval. [Third-party notices](THIRD_PARTY_NOTICES.txt).
+Start with [BUILD.md](BUILD.md) to set up and test from source. See [CONTRIBUTING.md](CONTRIBUTING.md) for the DCO 1.1 contribution policy. [Roadmap](ROADMAP.md) describes upcoming qualification work.
+
+## Licence
+
+Copyright © 2026 Manoj Kumar. Local AI Workbench is an independent individual project without Famotion Group affiliation.
+
+The original first-party material in the 99 files identified by [LICENSE-SCOPE.json](LICENSE-SCOPE.json) is licensed under the [Apache License 2.0](LICENSE). The scope file records each covered path and its SHA-256 at licence activation. The website and its media, standalone branding and artwork, and trademark rights are outside this grant. Third-party code and components retain their upstream terms. [NOTICE](NOTICE) · [Third-party notices](THIRD_PARTY_NOTICES.txt).

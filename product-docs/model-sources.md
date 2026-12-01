@@ -7,6 +7,6 @@ The offline Hardware Advisor uses a Workbench-authored selection and use suggest
 - MIT label in the tag's licence field. [deepseek-r1:8b](https://ollama.com/library/deepseek-r1:8b)
 - Qwen Research License Agreement in the tag's licence field. [qwen2.5-coder:3b](https://ollama.com/library/qwen2.5-coder:3b)
 - Qwen Research License Agreement in the tag's licence field. [qwen2.5:3b](https://ollama.com/library/qwen2.5:3b)
-- The tag detail does not display a licence field. Review the current model card and upstream terms. [qwen3-embedding:0.6b](https://ollama.com/library/qwen3-embedding:0.6b)
+- The Ollama tag detail omits a licence field. Qwen lists Apache-2.0 for its upstream checkpoint. Review the terms and notices for the exact Ollama variant before downloading or redistributing it. [qwen3-embedding:0.6b](https://ollama.com/library/qwen3-embedding:0.6b) · [Upstream Qwen model card](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B)
 
 The hosted catalogue is an optional live provider service. Its availability, contents and terms can change. Offline chat uses compatible models already installed in a reviewed local Ollama runtime.

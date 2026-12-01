@@ -1,0 +1,403 @@
+{
+  "project": "Local AI Workbench",
+  "copyright": "Copyright © 2026 Manoj Kumar",
+  "scope": "Original first-party material in the paths and file bytes listed below.",
+  "paths": {
+    ".gitattributes": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "3e10e1d5beb5251f2a306222baa1589bb1b212e0b3006aceb0862e295758df54"
+    },
+    ".github/ISSUE_TEMPLATE/bug_report.md": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "4f5b0a5ffffc3f2a3200f7fdc755b811582ecc82fb6b05be03d807a2446f816b"
+    },
+    ".github/ISSUE_TEMPLATE/feature_request.md": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "aef56edb18da05442a1d9a75a2bece2de8fb884be82e50cbecfe283ef3900017"
+    },
+    ".github/pull_request_template.md": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "6fa6b572ded57010c4380cd647486e371c520d2187e6d0ee1f9df782d2322e50"
+    },
+    ".github/workflow-drafts/private-release.yml": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "b9bdfdf5bd89ca00f40f309a6c6c1efbd7b64f46dc7c34c6a6b737483f0b253e"
+    },
+    ".github/workflow-drafts/review-public-source.yml": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "257fcbc205c2d66ba8e78cf4a0809ff763f59a2e660393c7e08ce4f9638f613f"
+    },
+    ".github/workflows/verify.yml": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "49f222e7bc83e3d115167f1972e71d0375e7c28766c8f3f1d4001086f51e414d"
+    },
+    ".gitignore": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "3f895e7c737e8c851df787ef5baa37da23c3f4b947c1a02c3599fedd7fcd5e0b"
+    },
+    "BUILD.md": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "aea0e83ad421d894e4d79bca0fb4dae45151b1245a77ed8594acc6f3073a9cb2"
+    },
+    "CHANGELOG.md": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "b3fc3e03dc9b370484ddbdd45e468e649339123e5516221148fabc2e270fc957"
+    },
+    "CODE_OF_CONDUCT.md": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "62cb5f95af7c387f2dc80eade62af25fb1630db0c7c0acee034b2b5f711b8a6b"
+    },
+    "CONTRIBUTING.md": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "d58cf7c77ec75b4e46c7f1a553724df84be660e2bbdfc16be5bd70f6daa01387"
+    },
+    "PRIVACY.md": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "249570eb4b1fcd238b07144202b74c1a0856d3c681560afebb28b9f3190bcfdd"
+    },
+    "README.md": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "b81c4fd9b3382d1682fae91921692701efcef4340fd360f01e9b679f1e6b3327"
+    },
+    "ROADMAP.md": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "74db355c9496a25c39ea91809dc8a32ce85ac41acc299d73c9dae0e69cce8779"
+    },
+    "SECURITY.md": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "0b98da2d466ea22fbae5d0299a069836073b8d5c3a371286baec1cc178ff9539"
+    },
+    "SUPPORT.md": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "f9ed1d7d5f6d04c9649464f6933d507b45deff4c5bfef5e1d72c56c83cfb2f3c"
+    },
+    "app/__init__.py": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "app/external_process.py": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "5318d613eda601d5c21d68256b8a0e65d84c4d46eccf972c1433c588aa634732"
+    },
+    "app/local_security.py": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "7098c56b9aa652f88693a7d7d35676990578648e258875c7825eafe5eb4a35a2"
+    },
+    "app/main.py": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "af2604f3074b8159b7dc34de350552ae1233868795093d079a044bdaf9369135"
+    },
+    "app/runtime_paths.py": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "d8c809818b05a51f86b091f4d164196524242fb378386e59fa1ee02f57c9b4be"
+    },
+    "app/services/__init__.py": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "app/services/catalog_service.py": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "350e4014eee0cb920e311916bd051ca4d658a35c985a538bf11791b6f43c20b8"
+    },
+    "app/services/hardware.py": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "f64860e4e030215b2c9b9dd0d135366f68622ca0017802169d01471c0829b2ac"
+    },
+    "app/services/inference.py": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "7f09d6dd349207374d6675a97c59b688221603f142a6d437bbc97796fa873b22"
+    },
+    "app/services/model_advisor.py": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "6141467c2d16c9febe0564076acfee21952fa3bcfc1c8066b811cbc46d4a53af"
+    },
+    "app/services/model_identifiers.py": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "3110c98373966960aadeeb33a1ea5f6532a8d48cd85e7c1cb03f82f39190bb4a"
+    },
+    "app/services/ollama_service.py": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "acdd9ee5d78feb892973a618b2f5356ff2cea0b961ff16e7af03a873b82257ea"
+    },
+    "app/services/prerequisite.py": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "e9bdecfe7b0b0c5880f0c3c8fcb66fd4b1d25476a2cb626bddf5839c0afd8729"
+    },
+    "app/services/setup_settings.py": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "4d50e81ba722fef175db5de33fa69bc463e46edc75517f7555df54d169118da5"
+    },
+    "app/setup_api.py": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "36c8b7043c8d9885d7e7d7c56e1c96bf5613be53786e8c1a1134342efe99370f"
+    },
+    "app/version.py": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "b345dddd73d493534fa33eb621c1505623c0062fc80ac9eb6f4b167dfc3126c5"
+    },
+    "frontend/css/app.css": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "9969f4e93db07575925ff01d7e14b450fbb4fe7c16f138c7ec6889648e69e3e6"
+    },
+    "frontend/css/setup.css": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "9b47489cc6870c53fdcbf3bb75e371e4c8201cf9ec0fbdc6ff9de83c09b9d74c"
+    },
+    "frontend/index.html": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "5541c3a092b518d25da200d399b1910bf830fa2a658b5df0bf940b0eb58ea4c0"
+    },
+    "frontend/js/app.js": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "2f15ae195d7953b2e957f9a68d1e19b8665d8dfc9742cb745e0bbc9d6032f779"
+    },
+    "frontend/js/setup.js": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "4a6de1e60ff6c00682de29586b9e7586a9567dd8a1cea5850869330faea9cf44"
+    },
+    "launcher/__init__.py": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "1ad7fa28e8cee597770fc95951716b22e0227684dc6af3375d09dce96d459337"
+    },
+    "launcher/__main__.py": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "74109d11ad5b3acacc6357aa165e006d02a3353177f908c48b63827c04ec49a3"
+    },
+    "launcher/backend_runner.py": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "c70922263fc76efac956477d65c6cd391aaddfcc9b508cfa9757f490422e6d89"
+    },
+    "launcher/controller.py": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "54c9b151a33bb397b86422d5cb9f32423a0df67a7d85e0452378a97aa8312942"
+    },
+    "launcher/logging_config.py": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "51533973d503b4de6ac877c33d46c7a4386f9c830f524260b0db19631ef7ae7e"
+    },
+    "launcher/portable_diagnostics.py": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "638028fba1c15fca1bff58b9568055da495271cf9e3547a474d7e2e150b1d2c6"
+    },
+    "launcher/portable_entry.py": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "9215b9e947329928da7f32ca8d262f5a918c185b5526b9388c6b40a75554eb87"
+    },
+    "launcher/single_instance.py": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "5727b636d7b4e2bfd5ee850aab6c1144a93d78481d93d1a11967600f879b017b"
+    },
+    "launcher/tray_app.py": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "452c37e7e782e4330f0dba5f618bfb15b5b599f98f9d4812833540e1938a44d9"
+    },
+    "launcher/tray_library.py": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "91868cbc4bf2c6a35cfe8faded3d661623484a1c4aec0c8b91f2a2cb0e2ed65a"
+    },
+    "packaging/LocalAIWorkbench.spec": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "2e924be5c36b0094b34075e5e962f4e0ad86b2df8a87734c3f3ebcb6a5313e5a"
+    },
+    "packaging/PORTABLE_README.md": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "6f1b257e20e39b57dcede0b3ef9ed359621e7e6d0bd4f0890508cf8c80c715e0"
+    },
+    "packaging/backend_entry.py": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "228186c4362397f7541e625d06cd595a77df9068fbdcae9fb26498c0d73a0f31"
+    },
+    "packaging/defaults.json": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "ae2e2227667f54c501d8e4afeb57e3fb8606ae5dcee90233fb73c3bea9fb172d"
+    },
+    "packaging/installer/README.md": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "b884cd4d0efdab38baf4c8a467cd8cb352ad612eccc12e2063b897b081a7b62a"
+    },
+    "packaging/installer/Workbench.iss": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "1b401a3dd41b8c194a53d507067f8f126cb5b65e833a480e55c2a29ea25aa136"
+    },
+    "packaging/installer/notice.txt": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "11e337519fe5b79023929e61e5d29d61602293f7ef652b1cef786a97fe78ae7d"
+    },
+    "packaging/model-catalogue.v1.json": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "c9684d76a18111ab599c87e629f4b00ad783f312ea2aff3beedaa64910071093"
+    },
+    "packaging/requirements-build.in": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "ee50d65e12f899b35b4130c7854e4cbc714282932efb9785504ba3d2aab13066"
+    },
+    "packaging/requirements-win-x64.lock": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "e2582ff5f4440e6d624bb82d40076072f7f97a010ab974f6eb03c5069cc1a78c"
+    },
+    "packaging/tray_entry.py": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "5f80cbf9d8b6116268151417ae453cf6c18bceca3d569345cd510a75087e5a93"
+    },
+    "product-docs/installation.md": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "366e5e00738cad32f58fbb7b3ebef18ed0209e7954eaa497a70ace613e9fb79b"
+    },
+    "product-docs/model-sources.md": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "600ddb7636185668992be0ae8a1f604305abcbf4ecf47fb1bae24015d706a4f0"
+    },
+    "product-docs/quick-start/index.html": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "652f1fb8f62004e9c216e35a8e77493a157df7985cc3a6626f3ad6a267a6c57a"
+    },
+    "product-docs/quick-start/quick-start.css": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "868c25bd09e285cddefe8c293ee17a63163f0006223c33eb1c844d726549e2a4"
+    },
+    "product-docs/release-notes-template.md": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "9fb2362a41f430275e22840a3e8646b78713cd719c4c97ce5c14a7d50df1672e"
+    },
+    "requirements-dev.txt": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "502af188e657fc51b5e6abc16c3e7754ebd0bdfb85d0908ad4aaed7a746f5724"
+    },
+    "requirements.txt": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "3fe85a47da5a71265d3ab697bbbc9c00efffde565b91022afa412f7c7c8a0282"
+    },
+    "run.bat": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "10c5435131b5bf8f676d2796f1dd4ce36b6212d56f6a9ba0e24b49ea1d89bd3f"
+    },
+    "scripts/audit_inputs.py": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "b631db50eddb9e236966f17b7817171ff995ba50ed96ab101bd5a538784ab9f7"
+    },
+    "scripts/benchmark_gpt_oss.py": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "75aeab2dbcccbd72d095b52ea3baf3a5a187decc9bf1eca668271b40fe2250af"
+    },
+    "scripts/bootstrap_windows.py": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "1dfa71b6ea6ec9542696acf94ad4de35a211cfd8ab67daaf99a33b21369c916d"
+    },
+    "scripts/build_installer.py": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "6180bae235d53d404521fb8b1ec7ed7fcc4eb1df7854f9b0cd4bf7f1263ff577"
+    },
+    "scripts/build_release.py": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "f5510bdf40f0daa17896e66731188337bc5e54bda82e67340cb8561503ab23b3"
+    },
+    "scripts/build_windows.ps1": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "c302c9527a187fa2048fd0cd7780b137dd5bf50278d3b00d08387dc3a3f0d97e"
+    },
+    "scripts/check_build_environment.py": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "eed39ffe8cb68b659d5fd3c1db92c3c32d445cb1f84bec7319de673c73181c17"
+    },
+    "scripts/check_publication.py": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "30f4c89470cd7f4cc3f0ea1f693924fa0da8fb72990439ff0afe30200fe1c2f2"
+    },
+    "scripts/finish_windows_build.py": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "389c3b6067b3951c449c84c31355403a7bd727f46286503a7c14f5201d81300d"
+    },
+    "scripts/inventory_inno_inputs.py": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "cf13e29329358130f7a0a7b835a8dcf5ab08f4ac3adf13cc5833038303914138"
+    },
+    "scripts/prepare_windows_assets.py": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "08c8ecdb082cce0164120cc31019d0f53c0645fbdf2eeaa9d3c2a6408618588c"
+    },
+    "scripts/run_safe_tests.py": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "9dbd9c57424edfaaf87fa24f21049f8b7df651edc138a74b56028bb330c30d53"
+    },
+    "scripts/seal_release_evidence.py": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "598bbe490d8e4d3a8097d6b2a19e2bfb8eb2b5c7806cad47d8fbe9cb5da2673f"
+    },
+    "scripts/verify_windows_portable.py": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "ab5b675210a75ce897df01f2da293a4d48fca58a4b56ffea08feb781b261404d"
+    },
+    "tests/conftest.py": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "b6fcae347015b7a18ef3b8d0f1de70df8c70c6b44a2326d44d7f11925046951b"
+    },
+    "tests/fixtures/catalog-search-synthetic.html": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "395d62d7725454b01328c6783d9d1cdf9ccffdcd087d4785e26d23103826ce4c"
+    },
+    "tests/frontend_regression.test.js": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "a2843faae5ee3c64e3dcfcb760154bb3d84f24da11d703dc0fa8e9afec12f6f4"
+    },
+    "tests/test_api.py": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "69836d4aea480d638a9777bb7a1cb801a0c15dd7f6445e87603f7b5080ba3fa6"
+    },
+    "tests/test_catalog_safety.py": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "4e2f0a8504b76f2f985a5bf49b5851475350094f4b706164e3234d99a8d5a58c"
+    },
+    "tests/test_chat_regression.py": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "f6cf1f317f09e90f217607660fa9c6075fe67329b70e7a955f59e1ab6706e6a8"
+    },
+    "tests/test_model_downloads.py": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "c3d6488f7503a6374d65af128de81e03acffba1d8cd2c0ddd616d91d83ced098"
+    },
+    "tests/test_ollama_lifecycle.py": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "1f603d4ad016457dc543bd461d06c5e1d54f1447cd8812056607e9eda5e192b7"
+    },
+    "tests/test_packaging_runtime.py": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "b36bf956a0ada3d6dc4209386263e5ce7fca0356917308eec63ca4049220525e"
+    },
+    "tests/test_pd02b_security.py": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "d20ac497c9e2a0469497d96af6f51b0e1299af41972d0094f2ef029a32757661"
+    },
+    "tests/test_pd03r_artifacts.py": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "abfba1c2725f767aeb15ba701ca86e52adf320d24933a98e5f05edf17792e48f"
+    },
+    "tests/test_public_v1.py": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "ad068ec4c628aba907071ad7a67b3c4c6844ed27749a13eb18912bd20dd4e350"
+    },
+    "tests/test_publication_review.py": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "fea344342e2fd51a512efbb7dec18f781251308293da5acddd45f4418ec63ec6"
+    },
+    "tests/test_rc5_remediation.py": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "8a703dbd50e1096178f8223bbc37f313f998734a41c9b6f44ff8ffe96ddbab14"
+    },
+    "tests/test_readiness.py": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "d2a87ae95adae5f83e1fd0ddd5911f5bb5e1c207d7192be222b3ba349ea3117b"
+    },
+    "tests/test_tray_app.py": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "cd1f87ce0d4d32bb55025e67ed61d45c50fb56ca5b82b4c17d2650e0da162229"
+    },
+    "tests/test_tray_controller.py": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "cd5eda2934a481e33fc5caa2be9a0fa756040294731dcb5ce5d98cc249f9249b"
+    },
+    "tests/test_v16_setup.py": {
+      "SPDX-License-Identifier": "Apache-2.0",
+      "sha256": "e648aa6b256c0d8ca64b1ca26d1b9c7e7087961a765998811f4077f89706e046"
+    }
+  }
+}
