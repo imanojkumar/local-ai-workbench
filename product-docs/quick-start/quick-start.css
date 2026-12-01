@@ -1,0 +1,14 @@
+:root { color-scheme: light dark; font: 16px/1.6 system-ui, sans-serif; }
+body { margin: 0; background: light-dark(#f7f7f8, #141518); color: light-dark(#171717, #ececf0); }
+main { max-width: 820px; margin: auto; padding: 48px 24px; }
+header { padding: 0 0 16px; border-bottom: 1px solid light-dark(#d5d6db, #3c3d42); }
+.product { color: light-dark(#565d67, #b6bcc8); }
+h1 { font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.1; margin: 0; }
+h2 { line-height: 1.2; }
+nav { display: flex; flex-wrap: wrap; gap: 10px 20px; margin: 18px 0 32px; }
+a { color: inherit; text-underline-offset: 3px; }
+section { margin: 32px 0; }
+li + li { margin-top: 8px; }
+code { overflow-wrap: anywhere; }
+dt { font-weight: 600; }
+dd { margin: 0 0 12px; }

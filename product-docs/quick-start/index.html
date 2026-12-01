@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local AI Workbench for Windows — Quick Start</title>
+  <link rel="stylesheet" href="quick-start.css">
+</head>
+<body>
+  <main>
+    <header>
+      <p class="product">Local AI Workbench for Windows</p>
+      <h1>Quick Start</h1>
+      <p>Windows x64</p>
+    </header>
+    <nav aria-label="Guide contents">
+      <a href="#install">Install</a>
+      <a href="#configure">Configure</a>
+      <a href="#models">Choose a model</a>
+      <a href="#maintenance">Upgrade and uninstall</a>
+      <a href="#troubleshooting">Troubleshoot</a>
+      <a href="#privacy">Privacy and notices</a>
+    </nav>
+    <section id="install">
+      <h2>Install and launch</h2>
+      <ol>
+        <li>Check the candidate's SHA-256 against the engineering handoff. The candidate is unsigned, and Windows may show an unknown publisher. Follow your usual Windows and organization security policies.</li>
+        <li>Run the Setup.exe for the current Windows user and select an empty or new folder. The default is under your local Windows profile. The review screen shows the application payload and available space. You can choose an additional desktop shortcut.</li>
+        <li>Choose <strong>Launch Local AI Workbench</strong> or open it from Start. The tray starts the packaged backend, then opens <code>http://127.0.0.1:8000</code> in your browser. Workbench has its own bundled runtime.</li>
+      </ol>
+      <p>The candidate targets x64 Windows 10 build 17763 or later and Windows 11. Local inference also requires a compatible Ollama installation and enough free model storage and memory for the model you select. Independent validation of the support matrix is pending.</p>
+    </section>
+    <section id="configure">
+      <h2>Configure Ollama and model storage</h2>
+      <p>In <strong>Setup &amp; hardware</strong>, run the local hardware scan. Available RAM and disk space are point-in-time measurements. Shared GPU memory draws on system RAM. Workbench displays unknown readings when a reliable measurement is unavailable.</p>
+      <p>Reuse a detected Ollama installation, select an official signed <code>ollama.exe</code> or a running loopback API address, request the pinned official Ollama installer, or continue with Workbench only. A saved alternate API address takes effect after exiting and reopening Workbench. Workbench checks the download hash and Windows publisher signature before opening the vendor installer. Its download can be cancelled before the vendor installer opens. Use the vendor installer to cancel during native installation.</p>
+      <p>The fresh-install proposal is <code>C:\Ollama\OllamaModels</code>. Pick a folder on another local drive if needed. Workbench checks free space and tests write access when you apply your choice. This per-user choice applies to a future Ollama process started by Workbench, and an existing <code>OLLAMA_MODELS</code> setting takes precedence. Workbench cannot reliably inspect the effective model folder of an independently running process. Use that process's settings or choose reuse. Exit or reconfigure it separately if you want its folder changed. Existing models stay in place.</p>
+    </section>
+    <section id="models">
+      <h2>Choose a model and start chatting</h2>
+      <p>Model Advisor assesses installed models first and works offline with a dated Ollama catalogue. Choose a use and an estimation context, then reassess as needed. RAM and available dedicated VRAM are snapshots. Total dedicated VRAM and shared system memory are distinct. Estimates depend on model, context and runtime and provide planning ranges.</p>
+      <p>Select a suggested model, open Model Library for manual selection, or skip an additional download. The download dialog shows the exact tag, a decimal download estimate when available, configured storage, verified free space and model terms. Independently managed Ollama may have an unknown effective folder. Verify its model drive before proceeding. Workbench confirms completion against the installed inventory. Installed file sizes use binary units such as GiB.</p>
+      <p>Once Ollama is connected and a chat model is installed, select it in Chat. Uninstalling Workbench leaves Ollama and its models in place.</p>
+      <h3>Inference settings and context</h3>
+      <p>In Settings, choose Runtime default or an explicit inference context. The Model Advisor estimate does not change inference. Settings shows the model's published maximum and the context of a loaded Ollama instance when available. The loaded value is a snapshot and may be unavailable after unloading or affected by other Ollama clients.</p>
+      <p>Runtime default preserves existing installations. Try 4,096 or 8,192 tokens for a controlled comparison. Larger contexts can increase memory use. Maximum generated tokens limits generation, and keep-alive controls how long Ollama keeps the model loaded after a request. A keep-alive of zero requests unload, which can affect other clients of the same Ollama service.</p>
+      <p>Explicit context requires a compatible Ollama release. Workbench sends all saved turns and the system prompt and asks verified releases to reject overflow without truncation or context shifting. If the conversation exceeds the window, increase context or start a new conversation. Model metadata may cap available sizes. Older runtimes in Runtime default retain their own overflow behavior.</p>
+      <p>Stopping a response closes the chat request and keeps visible partial text with a stopped label. An interrupted stream has its own label. Workbench leaves an external Ollama service running.</p>
+    </section>
+    <section id="maintenance">
+      <h2>Upgrade and uninstall</h2>
+      <p>Exit Workbench through its tray before you run Setup or uninstall. Upgrade in the same installation folder. Setup puts each candidate in a versioned application subfolder and updates the shortcuts. You can close the current tray and launch a retained older application version if necessary. Use Windows <strong>Installed apps</strong> to uninstall the registered Workbench files and shortcuts.</p>
+      <p>Chats, projects and preferences belong to the same browser profile and exact address. Keep using <code>http://127.0.0.1:8000</code>. <code>localhost</code>, private windows and other profiles have separate data. Per-user configuration and rotating logs remain under <code>%LOCALAPPDATA%\LocalAIWorkbench</code>. The model directory and independent Ollama installations remain separate.</p>
+      <p>To recover from a candidate problem, exit the current Workbench tray and launch the retained earlier executable in its versioned application folder. To restore its shortcuts and registration, run the checksum-verified previous installer in the same installation folder. Keep the same browser profile and origin.</p>
+    </section>
+    <section id="troubleshooting">
+      <h2>Troubleshoot</h2>
+      <dl>
+        <dt>Workbench backend is unavailable</dt>
+        <dd>Check <strong>View Logs</strong> in the tray. If port 8000 is occupied, verify which application owns it and resolve the conflict yourself.</dd>
+        <dt>Workbench is ready and Ollama is offline</dt>
+        <dd>Refresh setup status, or explicitly start the detected Ollama from the tray. Ask the operator of an independently managed service before changing it.</dd>
+        <dt>Ollama health check delayed</dt>
+        <dd>A recent Ollama check succeeded, and a later probe exceeded its response budget. Workbench reports active preparation or generation separately. A sustained timeout or failed connection changes the reported health state.</dd>
+        <dt>Ollama has a non-loopback listener</dt>
+        <dd>Windows reports an interface that can accept non-loopback traffic. Actual reachability depends on the firewall and network configuration. Workbench leaves these settings as configured.</dd>
+        <dt>Setup cannot use a folder</dt>
+        <dd>Choose a writable folder on a local drive with enough free space. Use a separate folder for models.</dd>
+        <dt>Ollama download interrupted or unverified</dt>
+        <dd>Retry when the network and staging drive are ready, or use Workbench without Ollama. An unverified installer is discarded and cannot be opened from Workbench.</dd>
+        <dt>Model selected or download stopped</dt>
+        <dd>Refresh the installed inventory. If the model is pending, retry explicitly when the drive and network are ready.</dd>
+      </dl>
+    </section>
+    <section id="privacy">
+      <h2>Privacy and third-party notices</h2>
+      <p>Hardware inventory stays on this PC. Workbench does not send telemetry. Local logs record version, session, state transitions and available timing and token counts without prompt or response contents. Explicit public catalogue searches, the optional Ollama installer, and model downloads contact their respective official services.</p>
+      <p>The portable payload includes Python and dependency notices in <code>_internal\third-party</code>. The native candidate includes the Inno Setup notice. The release engineering report records the application licensing and signing decisions that remain with the owner.</p>
+      <p><a href="https://github.com/imanojkumar/local-ai-workbench">Source and support</a> · <a href="https://imanojkumar.github.io/local-ai-workbench/">Project documentation</a> · <a href="https://docs.ollama.com/windows">Official Ollama Windows guide</a> · <a href="https://ollama.com/library">Ollama model library</a></p>
+    </section>
+  </main>
+</body>
+</html>

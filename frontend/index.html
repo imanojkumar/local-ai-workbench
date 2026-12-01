@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Local AI Workbench</title>
   <link rel="stylesheet" href="/static/css/app.css">
+  <link rel="stylesheet" href="/static/css/setup.css">
 </head>
 <body>
   <div class="shell">
@@ -16,6 +17,7 @@
           <button class="nav active" data-tab="chat">Chat</button>
           <button class="nav" data-tab="models">Model Library</button>
           <button class="nav" data-tab="settings">Settings</button>
+          <button class="nav" data-tab="setup">Setup &amp; hardware</button>
         </nav>
         <div class="chat-search-wrap">
           <input id="chatSearch" class="chat-search" type="search" placeholder="Search chats" autocomplete="off" aria-label="Search chats">
@@ -46,9 +48,13 @@
         </section>
       </div>
 
-      <div class="status">
+      <div id="ollamaStatus" class="status" data-state="checking" aria-live="polite">
         <span id="dot"></span>
-        <span id="statusText">Checking Ollama…</span>
+        <span class="status-copy">
+          <span id="statusText">Checking Ollama…</span>
+          <small id="statusDetail"></small>
+        </span>
+        <button id="startOllama" class="status-action" type="button" hidden>Start Ollama</button>
       </div>
     </aside>
 
@@ -56,7 +62,7 @@
       <header>
         <div>
           <b>Local AI Workbench</b>
-          <small>V1.2 · FastAPI · Ollama · Local-first</small>
+          <small id="workbenchVersion" aria-live="polite"></small>
         </div>
         <select id="modelSelect"><option>No models installed</option></select>
         <button id="theme" title="Theme">◐</button>
@@ -92,6 +98,7 @@
             <input id="modelQuery" placeholder="Search Ollama models — e.g. gpt-oss, qwen, llama…" autocomplete="off">
             <button>Search</button>
           </form>
+          <p class="muted" id="installedLibrary" aria-live="polite"></p>
           <div class="filters">
             <label><input type="checkbox" id="localOnly" checked> Local downloadable variants only</label>
             <select id="sortModels">
@@ -110,8 +117,126 @@
           <h1>Settings</h1>
           <label>System prompt<textarea id="system" rows="6">You are a helpful local AI assistant.</textarea></label>
           <label>Temperature <span id="tempVal">0.7</span><input id="temp" type="range" min="0" max="2" step="0.1" value="0.7"></label>
+          <label>Requested inference context
+            <select id="inferenceContext">
+              <option value="">Runtime default</option>
+              <option value="2048">2,048 tokens</option><option value="4096">4,096 tokens</option>
+              <option value="8192">8,192 tokens</option><option value="16384">16,384 tokens</option>
+              <option value="32768">32,768 tokens</option><option value="65536">65,536 tokens</option>
+              <option value="131072">131,072 tokens</option>
+            </select>
+          </label>
+          <p class="muted">Larger contexts can consume more RAM and VRAM. Try 4,096 for a comparison. The Model Advisor context is for estimates only.</p>
+          <label>Maximum generated tokens <input id="inferenceMaxTokens" type="number" min="1" max="32768" step="1" placeholder="Runtime default"></label>
+          <label>Keep model loaded after a response (seconds) <input id="inferenceKeepAlive" type="number" min="0" max="3600" step="1" placeholder="Runtime default"></label>
+          <p class="muted">Zero requests immediate unload. Keep-alive can affect other clients sharing the Ollama service.</p>
+          <p id="inferenceRuntime" class="muted" role="status"></p>
+          <p id="inferenceSettingsStatus" role="status"></p>
           <button id="saveSettings">Save settings</button>
+          <button id="resetInference" type="button">Reset to defaults</button>
+          <button id="openWorkbenchSetup" type="button">Setup &amp; hardware</button>
           <p class="muted">Settings and conversations stay in this browser. Model inference is handled by your local Ollama installation.</p>
+        </div>
+      </section>
+
+      <section id="setup" class="tab" aria-label="Workbench setup">
+        <div class="setup-shell">
+          <div class="setup-header">
+            <h1>Workbench setup</h1>
+            <a href="/guide/" target="_blank" rel="noopener">Offline Quick Start</a>
+          </div>
+          <p id="setupStepLabel" class="setup-step-label" aria-live="polite"></p>
+          <section data-setup-step="Welcome">
+            <h2 tabindex="-1">Set up local AI</h2>
+            <p>Check this PC, connect to Ollama, and choose a model if you want to run local inference.</p>
+            <p>Hardware checks run on this PC. Your chats and projects stay in the current browser profile.</p>
+          </section>
+          <section data-setup-step="Hardware" hidden>
+            <h2 tabindex="-1">Hardware and storage</h2>
+            <dl class="setup-details" id="setupHardware"></dl>
+            <button type="button" id="setupScan">Scan again</button>
+          </section>
+          <section data-setup-step="Ollama" hidden>
+            <h2 tabindex="-1">Ollama configuration</h2>
+            <p id="setupOllamaState" aria-live="polite"></p>
+            <p id="setupOllamaBinding" role="status"></p>
+            <fieldset class="setup-options">
+              <legend>How should Workbench use Ollama?</legend>
+              <label><input type="radio" name="setupChoice" value="reuse"> Reuse the detected installation</label>
+              <label><input type="radio" name="setupChoice" value="install"> Download the official Windows installer</label>
+              <label><input type="radio" name="setupChoice" value="connect"> Select or connect to an existing installation</label>
+              <label><input type="radio" name="setupChoice" value="skip" checked> Continue with Workbench only</label>
+            </fieldset>
+            <div id="setupExisting" hidden>
+              <label class="setup-field">Ollama executable (optional)
+                <input type="text" id="setupExecutable" placeholder="D:\Apps\Ollama\ollama.exe" maxlength="1024" autocomplete="off">
+              </label>
+              <label class="setup-field">Running loopback API (optional)
+                <input type="text" id="setupEndpoint" placeholder="http://127.0.0.1:11434" maxlength="128" autocomplete="off">
+              </label>
+            </div>
+          </section>
+          <section data-setup-step="Model storage" hidden>
+            <h2 tabindex="-1">Model storage</h2>
+            <p id="setupStorageInfo"></p>
+            <div id="setupStorageControls">
+            <label class="setup-field">Folder for future Workbench-managed Ollama starts
+              <input type="text" id="setupModelPath" placeholder="C:\Ollama\OllamaModels" maxlength="1024" autocomplete="off">
+            </label>
+            <div class="setup-actions">
+              <button type="button" id="setupUseProposed">Use proposed folder</button>
+              <button type="button" id="setupCheckStorage">Check drive space</button>
+            </div>
+            <p id="setupDiskResult" role="status"></p>
+            </div>
+          </section>
+          <section data-setup-step="Model Advisor" hidden>
+            <h2 tabindex="-1">Model Advisor</h2>
+            <p>Estimates assume one model at a time. GPU offload and throughput depend on the Ollama runtime and drivers.</p>
+            <label class="setup-field">Context used for the estimate
+              <select id="setupContext"><option value="2048">2,048 tokens</option><option value="4096" selected>4,096 tokens</option><option value="8192">8,192 tokens</option></select>
+            </label>
+            <label class="setup-field">Prioritize models for
+              <select id="setupPurpose"><option value="">Any use</option><option value="chat">Chat</option><option value="coding">Coding</option><option value="reasoning">Reasoning</option><option value="embedding">Embeddings</option></select>
+            </label>
+            <fieldset class="setup-options">
+              <legend>Optional model choice</legend>
+              <label><input type="radio" name="setupModel" value="" checked> Skip model selection</label>
+              <label><input type="radio" name="setupModel" value="manual"> Choose manually in Model Library</label>
+              <div id="setupModels"></div>
+            </fieldset>
+            <p id="setupCatalogue" class="muted"></p>
+          </section>
+          <section data-setup-step="Review" hidden>
+            <h2 tabindex="-1">Review setup</h2>
+            <dl class="setup-details" id="setupReview"></dl>
+            <div id="setupDownloadBlock" hidden>
+              <p id="setupDownloadNotice"></p>
+              <div id="setupDownloadControls" class="setup-actions">
+                <button id="setupDownloadOllama" type="button">Confirm and download Ollama</button>
+                <button id="setupCancelOllama" type="button" hidden>Cancel download</button>
+              </div>
+              <progress id="setupOllamaProgress" max="1" value="0" aria-label="Ollama download" hidden></progress>
+              <p id="setupJobStatus" role="status"></p>
+            </div>
+          </section>
+          <section data-setup-step="Completion" hidden>
+            <h2 tabindex="-1">Setup status</h2>
+            <dl class="setup-details" id="setupCompletion"></dl>
+            <div id="setupModelDownload"></div>
+            <div class="setup-actions">
+              <button type="button" id="setupRefresh">Refresh status</button>
+              <button type="button" id="setupEdit">Edit setup</button>
+              <button type="button" id="setupOpenModels">Open Model Library</button>
+              <button type="button" id="setupOpenChat">Return to chat</button>
+            </div>
+          </section>
+          <p id="setupFeedback" class="setup-feedback" role="status"></p>
+          <div id="setupNavigation" class="setup-actions setup-navigation">
+            <button type="button" id="setupBack" hidden>Back</button>
+            <button type="button" id="setupContinue">Continue</button>
+            <button type="button" id="setupLater">Set up later</button>
+          </div>
         </div>
       </section>
     </main>
@@ -131,8 +256,21 @@
     </form>
   </dialog>
 
-  <script src="/static/vendor/markdown-it-14.1.0.min.js"></script>
-  <script src="/static/vendor/dompurify-3.2.6.min.js"></script>
+  <dialog id="pullDialog" class="name-dialog" aria-labelledby="pullDialogTitle" aria-describedby="pullDialogDetails">
+    <form method="dialog">
+      <h3 id="pullDialogTitle">Review model download</h3>
+      <div id="pullDialogDetails" aria-live="polite"></div>
+      <a id="pullDialogTerms" target="_blank" rel="noopener noreferrer" hidden>Official model card and terms</a>
+      <div class="dialog-actions">
+        <button value="cancel" autofocus>Cancel</button>
+        <button id="pullDialogConfirm" value="download" disabled>Download</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/static/vendor/markdown-it-14.3.3.min.js"></script>
+  <script src="/static/vendor/dompurify-3.5.0.min.js"></script>
   <script src="/static/js/app.js"></script>
+  <script src="/static/js/setup.js"></script>
 </body>
 </html>

@@ -1,0 +1,35 @@
+name: Workbench source verification
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows-source:
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444
+        with:
+          node-version: '24.16.0'
+      - name: Materialize hash-pinned inputs
+        shell: pwsh
+        run: python -B scripts/bootstrap_windows.py "$env:RUNNER_TEMP/workbench-toolchain"
+      - name: Isolated Python and frontend suites
+        shell: pwsh
+        run: |
+          $python = "$env:RUNNER_TEMP/workbench-toolchain/python/python.exe"
+          $env:LOCALAPPDATA = "$env:RUNNER_TEMP/workbench-profile"
+          $env:OLLAMA_MODELS = "$env:RUNNER_TEMP/workbench-models"
+          Remove-Item Env:OLLAMA_BASE_URL -ErrorAction SilentlyContinue
+          & $python -B -m pip check
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $python -B scripts/run_safe_tests.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node --test --test-timeout=5000 tests/frontend_regression.test.js
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git diff --check

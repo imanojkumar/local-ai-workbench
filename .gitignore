@@ -21,3 +21,9 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Isolated Windows packaging tools, wheels and generated distributions
+.build/
+build/
+dist/
+.pytest_cache/

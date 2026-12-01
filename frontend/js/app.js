@@ -8,12 +8,29 @@ const DARK_KEY = 'lai.dark';
 
 let controller = null;
 let installed = new Set();
+const installedSizes = new Map();
 let searchRows = [];
 let requestInFlight = false;
 let sidebarFilter = '';
 let nameDialogResolver = null;
+let ollamaPollTimer = null;
+let ollamaHealthInFlight = false;
+let ollamaStartInFlight = false;
+let lastOllamaState = 'checking';
+let localCsrfToken = '';
+let localSessionRequest = null;
+let pendingAssistant = null;
+const activeDownloads = new Map();
 
-const markdown = window.markdownit({ html: false, linkify: false, typographer: false });
+const markdown = window.markdownit({ html: false, linkify: false, typographer: false }).disable('image');
+markdown.validateLink = (url) => {
+  try {
+    const parsed = new URL(url, 'http://127.0.0.1:8000/');
+    return ['http:', 'https:'].includes(parsed.protocol) && !parsed.username && !parsed.password;
+  } catch {
+    return false;
+  }
+};
 
 function safeJsonParse(raw, fallback) {
   try {
@@ -62,7 +79,8 @@ function normalizeWorkspace(input) {
     pinned: Boolean(conversation.pinned),
     projectId: validProjectIds.has(conversation.projectId) ? conversation.projectId : null,
     model: typeof conversation.model === 'string' ? conversation.model : '',
-    messages: Array.isArray(conversation.messages) ? conversation.messages : [],
+    messages: Array.isArray(conversation.messages) ? conversation.messages.map((message) =>
+      message?.response_status === 'streaming' ? { ...message, response_status: 'interrupted' } : message) : [],
   }));
 
   if (!workspace.conversations.some((conversation) => conversation.id === workspace.activeConversationId)) {
@@ -103,11 +121,47 @@ function loadWorkspace() {
 const state = {
   workspace: loadWorkspace(),
   messages: [],
-  settings: safeJsonParse(
-    localStorage.getItem(SETTINGS_KEY),
-    { system: 'You are a helpful local AI assistant.', temperature: 0.7 },
-  ),
+  settings: normalizeInference(safeJsonParse(localStorage.getItem(SETTINGS_KEY), {})),
 };
+
+function normalizeInference(input) {
+  const value = input || {};
+  const allowedContexts = [2048, 4096, 8192, 16384, 32768, 65536, 131072];
+  const optional = (setting, min, max) => Number.isInteger(setting) && setting >= min && setting <= max ? setting : null;
+  return {
+    system: typeof value.system === 'string' ? value.system : 'You are a helpful local AI assistant.',
+    temperature: Number.isFinite(value.temperature) && value.temperature >= 0 && value.temperature <= 2 ? value.temperature : 0.7,
+    context_length: allowedContexts.includes(value.context_length) ? value.context_length : null,
+    max_tokens: optional(value.max_tokens, 1, 32768),
+    keep_alive_seconds: optional(value.keep_alive_seconds, 0, 3600),
+  };
+}
+
+function showInferenceSettings() {
+  $('#system').value = state.settings.system;
+  $('#temp').value = state.settings.temperature;
+  $('#tempVal').textContent = state.settings.temperature;
+  $('#inferenceContext').value = state.settings.context_length ?? '';
+  $('#inferenceMaxTokens').value = state.settings.max_tokens ?? '';
+  $('#inferenceKeepAlive').value = state.settings.keep_alive_seconds ?? '';
+}
+
+async function showRuntimeContext() {
+  const selected = $('#modelSelect').value;
+  const output = $('#inferenceRuntime');
+  const requested = state.settings.context_length?.toLocaleString() || 'Runtime default';
+  output.textContent = 'Requested context: ' + requested;
+  if (!selected || selected === 'No models installed') return;
+  try {
+    const data = await j('/api/runtime/model?name=' + encodeURIComponent(selected));
+    if ($('#modelSelect').value !== selected) return;
+    output.textContent = [
+      'Requested context: ' + requested,
+      'Model maximum: ' + (data.model_max_context?.toLocaleString() || 'unknown'),
+      'Loaded Ollama context: ' + (data.effective_context?.toLocaleString() || 'unknown or unloaded'),
+    ].join(' · ');
+  } catch { output.textContent += ' · Ollama context snapshot unavailable'; }
+}
 
 const activeAtLoad = state.workspace.conversations.find(
   (conversation) => conversation.id === state.workspace.activeConversationId,
@@ -124,31 +178,166 @@ const chatLifecycle = {
   cancelRequested: false,
 };
 
-async function j(url, opt) {
-  const r = await fetch(url, opt);
+async function j(url, opt = {}) {
+  const isProtectedRead = (!opt.method || opt.method === 'GET') && url !== '/api/local-session';
+  const read = async () => fetch(url, isProtectedRead ? {
+    ...opt,
+    headers: { ...opt.headers, 'X-CSRF-Token': await getLocalCsrfToken(opt.signal) },
+  } : opt);
+  let r = await read();
+  if (isProtectedRead && r.status === 403) {
+    localCsrfToken = '';
+    r = await read();
+  }
   if (!r.ok) throw new Error(await r.text());
   return r.json();
 }
 
-async function health() {
-  const x = await j('/api/health');
-  $('#dot').classList.toggle('ok', x.ollama);
-  $('#statusText').textContent = x.ollama ? 'Ollama connected' : 'Ollama offline';
-  return x.ollama;
+function renderOllamaStatus(runtime) {
+  const status = $('#ollamaStatus');
+  const dot = $('#dot');
+  const action = $('#startOllama');
+  const detail = $('#statusDetail');
+  const stateName = runtime.state || 'offline';
+
+  status.dataset.state = stateName;
+  dot.className = ['connected', 'no_models', 'health_delayed', 'generating', 'model_loading'].includes(stateName)
+    ? 'ok'
+    : stateName === 'starting' ? 'starting' : stateName === 'error' ? 'error' : '';
+  action.hidden = !['offline', 'error'].includes(stateName);
+  action.disabled = ollamaStartInFlight || stateName === 'starting';
+  action.textContent = stateName === 'error' ? 'Retry' : 'Start Ollama';
+  detail.textContent = '';
+
+  if (stateName === 'connected') {
+    $('#statusText').textContent = 'Ollama connected';
+    detail.textContent = `${runtime.model_count} model${runtime.model_count === 1 ? '' : 's'} installed`;
+    if (runtime.management === 'external') detail.textContent += ' · Managed outside Workbench';
+  } else if (stateName === 'no_models') {
+    $('#statusText').textContent = 'Ollama connected';
+    detail.textContent = 'No models installed';
+  } else if (stateName === 'starting') {
+    $('#statusText').textContent = 'Starting Ollama…';
+    detail.textContent = 'Waiting for the local API';
+  } else if (stateName === 'model_loading' || stateName === 'generating') {
+    $('#statusText').textContent = stateName === 'generating' ? 'Ollama generating' : 'Ollama preparing model';
+    detail.textContent = runtime.health_delayed ? 'Health check delayed while inference is active' : 'Workbench inference is active';
+  } else if (stateName === 'health_delayed') {
+    $('#statusText').textContent = 'Ollama health check delayed';
+    detail.textContent = 'Ollama responded recently. Workbench will check again.';
+  } else if (stateName === 'error') {
+    $('#statusText').textContent = 'Ollama start failed';
+    detail.textContent = runtime.error || 'Try again or check the Ollama installation.';
+  } else if (stateName === 'temporarily_unavailable') {
+    $('#statusText').textContent = 'Ollama temporarily unavailable';
+    detail.textContent = 'Workbench is running. Check Ollama or wait for the next status check.';
+    action.hidden = true;
+  } else if (stateName === 'backend_unavailable') {
+    $('#statusText').textContent = 'Workbench backend unavailable';
+    detail.textContent = 'Restart Local AI Workbench';
+    action.hidden = true;
+  } else {
+    $('#statusText').textContent = 'Ollama offline';
+  }
 }
 
-async function loadModels() {
-  const x = await j('/api/models');
+async function health() {
+  const response = await j('/api/health');
+  if (typeof response.version === 'string') $('#workbenchVersion').textContent = response.version;
+  const runtime = response.ollama_status || {
+    state: response.ollama ? 'connected' : 'offline',
+    connected: Boolean(response.ollama),
+    model_count: 0,
+  };
+  const online = ['connected', 'no_models', 'health_delayed', 'model_loading', 'generating'];
+  const becameConnected = !online.includes(lastOllamaState) && online.includes(runtime.state);
+  renderOllamaStatus(runtime);
+  lastOllamaState = runtime.state;
+  if (becameConnected) await loadModels().catch(() => {});
+  return runtime;
+}
+
+function scheduleOllamaPoll(delay = 5000) {
+  if (ollamaPollTimer) window.clearTimeout(ollamaPollTimer);
+  ollamaPollTimer = window.setTimeout(refreshOllamaStatus, delay);
+}
+
+async function refreshOllamaStatus() {
+  if (ollamaHealthInFlight) return;
+  ollamaHealthInFlight = true;
+  try {
+    const runtime = await health();
+    scheduleOllamaPoll(['starting', 'health_delayed'].includes(runtime.state) ? 2000 : 5000);
+  } catch {
+    renderOllamaStatus({ state: 'backend_unavailable' });
+    lastOllamaState = 'backend_unavailable';
+    scheduleOllamaPoll(5000);
+  } finally {
+    ollamaHealthInFlight = false;
+  }
+}
+
+async function getLocalCsrfToken(signal, refresh = false) {
+  if (signal?.aborted) throw signal.reason;
+  if (localCsrfToken && !refresh) return localCsrfToken;
+  if (!localSessionRequest) {
+    localSessionRequest = j('/api/local-session').then(session => {
+      localCsrfToken = session.csrf_token;
+    }).finally(() => { localSessionRequest = null; });
+  }
+  await localSessionRequest;
+  if (signal?.aborted) throw signal.reason;
+  return localCsrfToken;
+}
+
+async function startOllama() {
+  if (ollamaStartInFlight) return;
+  ollamaStartInFlight = true;
+  renderOllamaStatus({ state: 'starting' });
+  try {
+    const csrfToken = await getLocalCsrfToken();
+    const runtime = await j('/api/ollama/start', {
+      method: 'POST',
+      headers: { 'X-CSRF-Token': csrfToken },
+    });
+    renderOllamaStatus(runtime);
+    lastOllamaState = runtime.state;
+    if (['connected', 'no_models'].includes(runtime.state)) await loadModels().catch(() => {});
+    scheduleOllamaPoll(runtime.state === 'starting' ? 1000 : 5000);
+  } catch (error) {
+    localCsrfToken = '';
+    renderOllamaStatus({
+      state: 'error',
+      error: error.message || 'The startup request failed.',
+    });
+    lastOllamaState = 'error';
+    scheduleOllamaPoll(5000);
+  } finally {
+    ollamaStartInFlight = false;
+    $('#startOllama').disabled = false;
+  }
+}
+
+async function loadModels(options = {}) {
+  const x = await j('/api/models', options);
+  if (x.error || !Array.isArray(x.models)) {
+    throw new Error('The installed-model inventory is unavailable. Check Ollama and retry.');
+  }
   const s = $('#modelSelect');
   installed = new Set((x.models || []).map((m) => m.name));
   const old = s.value;
   const activeModel = getActiveConversation()?.model || '';
+  installedSizes.clear();
+  x.models.forEach(model => installedSizes.set(modelInventoryKey(model.name || model.model), model.size));
+  $('#installedLibrary').textContent = x.models.length
+    ? 'Installed locally · ' + x.models.map(model => (model.name || model.model) + ' (' + (formatBytes(model.size) || 'size unknown') + ')').join(' · ')
+    : 'No installed models reported by Ollama.';
 
   s.innerHTML = '';
   if (!x.models.length) {
     s.innerHTML = '<option>No models installed</option>';
     $('#send').disabled = true;
-    return;
+    return x.models;
   }
 
   s.add(new Option('Select local model…', ''));
@@ -158,19 +347,26 @@ async function loadModels() {
   else if (installed.has(old)) s.value = old;
 
   $('#send').disabled = false;
+  return x.models;
 }
 
 function formatBytes(n) {
-  if (!n) return '';
-  const u = ['B', 'KB', 'MB', 'GB', 'TB'];
+  if (!Number.isFinite(n) || n < 0) return '';
+  if (n === 0) return '0 B';
+  const u = ['B', 'KiB', 'MiB', 'GiB', 'TiB'];
   const i = Math.min(Math.floor(Math.log(n) / Math.log(1024)), 4);
   return `${(n / 1024 ** i).toFixed(i > 2 ? 1 : 0)} ${u[i]}`;
 }
 
 function renderAssistantMarkdown(content) {
-  return DOMPurify.sanitize(markdown.render(String(content ?? '')), {
-    USE_PROFILES: { html: true },
+  const text = String(content ?? '');
+  if (text.length > 65536) return '<pre class="plain-response">' + esc(text) + '</pre>';
+  return DOMPurify.sanitize(markdown.render(text), {
+    ALLOWED_TAGS: ['p', 'br', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'blockquote', 'pre', 'code',
+      'ul', 'ol', 'li', 'em', 'strong', 's', 'hr', 'a', 'table', 'thead', 'tbody', 'tr', 'th', 'td'],
+    ALLOWED_ATTR: ['href', 'title', 'class', 'start'],
     ALLOW_DATA_ATTR: false,
+    ALLOW_ARIA_ATTR: false,
   });
 }
 
@@ -271,6 +467,38 @@ function failChatLifecycle(label) {
   finishChatLifecycle('error', label, '');
 }
 
+async function chatResponseError(response) {
+  let code = 'backend_error';
+  let message = 'The Workbench backend rejected the request.';
+  try {
+    const payload = await response.json();
+    const detail = payload?.detail;
+    if (detail && typeof detail === 'object') {
+      code = detail.code || code;
+      message = detail.message || message;
+    }
+  } catch (_error) {
+    // Keep the safe fallback; never display raw server or HTML error bodies.
+  }
+  const error = new Error(message);
+  error.kind = code;
+  return error;
+}
+
+function chatFailureLabel(error, responseStarted, hasPartialResponse) {
+  const labels = {
+    ollama_unavailable: 'Ollama unavailable',
+    model_load_failed: 'Model could not be loaded',
+    ollama_inference_failed: 'Ollama inference failed',
+    context_overflow: 'Context exceeded. Increase context or start a new conversation.',
+    context_unsupported: 'Context is unsupported for this model or runtime. Choose a smaller supported value or Runtime default.',
+  };
+  if (labels[error.kind]) return labels[error.kind];
+  if (responseStarted || hasPartialResponse) return 'Stream interrupted';
+  if (error.kind === 'backend_error') return 'Backend error';
+  return 'Backend unavailable';
+}
+
 function setRequestControls(active) {
   $('#stop').hidden = !active;
   $('#send').hidden = active;
@@ -335,6 +563,7 @@ function switchTab(tabName) {
   nav?.classList.add('active');
   tab?.classList.add('active');
   if (tabName === 'models' && !searchRows.length) searchCatalog();
+  if (tabName === 'settings') showRuntimeContext();
 }
 
 function startNewChat() {
@@ -537,6 +766,13 @@ function render() {
     if (message.role === 'assistant') {
       d.innerHTML = renderAssistantMarkdown(message.content);
       addCodeCopyButtons(d);
+      const label = { stopped: 'Response stopped', interrupted: 'Response interrupted', failed: 'Response failed' }[message.response_status];
+      if (label) {
+        const status = document.createElement('small');
+        status.className = 'muted';
+        status.textContent = label;
+        d.appendChild(status);
+      }
     } else {
       d.textContent = message.content;
     }
@@ -544,6 +780,56 @@ function render() {
   });
 
   box.scrollTop = box.scrollHeight;
+}
+
+async function readChatEvents(response, showText) {
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  const structured = response.headers?.get('content-type')?.includes('application/x-ndjson');
+  let buffer = '';
+  let completed = false;
+  let metrics = null;
+  function process(line) {
+    if (!line.trim()) return;
+    const event = JSON.parse(line);
+    if (completed) throw new Error('Unexpected chat data after completion.');
+    if (event.type === 'text' && typeof event.text === 'string') showText(event.text);
+    else if (event.type === 'done') {
+      completed = true;
+      metrics = event.metrics || null;
+    } else {
+      const failure = new Error('Ollama could not finish the response.');
+      failure.kind = event.code || 'stream_interrupted';
+      throw failure;
+    }
+  }
+  try {
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      const data = decoder.decode(value, { stream: true });
+      if (!structured) showText(data);
+      else {
+        buffer += data;
+        const lines = buffer.split('\n');
+        buffer = lines.pop();
+        lines.forEach(process);
+      }
+    }
+    const tail = decoder.decode();
+    if (structured) {
+      process(buffer + tail);
+      if (!completed) {
+        const error = new Error('Response stopped before the terminal event.');
+        error.kind = 'stream_interrupted';
+        throw error;
+      }
+    } else if (tail) showText(tail);
+    return metrics;
+  } finally {
+    try { await reader.cancel(); } catch { /* the browser may already have aborted */ }
+    reader.releaseLock();
+  }
 }
 
 async function send() {
@@ -561,57 +847,69 @@ async function send() {
   saveActiveConversation();
   render();
 
-  const assistant = { role: 'assistant', content: '' };
+  const assistant = { role: 'assistant', content: '', response_status: 'streaming' };
+  pendingAssistant = assistant;
   state.messages.push(assistant);
+  saveWorkspace();
   render();
 
   controller = new AbortController();
+  let responseStarted = false;
 
   try {
+    const csrf = await getLocalCsrfToken(controller.signal, true);
     const r = await fetch('/api/chat', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': csrf },
       signal: controller.signal,
       body: JSON.stringify({
         model,
-        messages: state.messages.slice(0, -1),
-        system: state.settings.system,
-        temperature: state.settings.temperature,
+        messages: state.messages.slice(0, -1).filter(message => message.role !== 'assistant' || message.content)
+          .map(({ role, content }) => ({ role, content })),
+        ...state.settings,
+        events: true,
       }),
     });
 
     if (!r.ok) {
-      const error = new Error(await r.text());
-      error.kind = 'backend';
-      throw error;
+      if (r.status === 403) localCsrfToken = '';
+      throw await chatResponseError(r);
     }
+    responseStarted = true;
 
     setChatLifecycleLabel('Processing prompt...');
-    const rd = r.body.getReader();
-    const dec = new TextDecoder();
-
-    while (true) {
-      const { value, done } = await rd.read();
-      if (done) break;
-      const chunk = dec.decode(value, { stream: true });
+    let lastSaved = 0;
+    const metrics = await readChatEvents(r, (chunk) => {
       if (chunk.trim() && !chatLifecycle.firstTokenAt) {
         chatLifecycle.firstTokenAt = performance.now();
         setChatLifecycleLabel('Generating response...');
       }
       assistant.content += chunk;
+      if (performance.now() - lastSaved > 1000) {
+        saveWorkspace();
+        lastSaved = performance.now();
+      }
       render();
-    }
+    });
 
+    if (!assistant.content.trim()) {
+      const error = new Error('Ollama returned no response.');
+      error.kind = 'ollama_inference_failed';
+      throw error;
+    }
+    assistant.response_status = 'complete';
+    if (metrics) assistant.response_metrics = metrics;
     completeChatLifecycle();
   } catch (e) {
     if (e.name === 'AbortError' || chatLifecycle.cancelRequested) {
+      assistant.response_status = 'stopped';
       if (chatLifecycle.active) stopChatLifecycle();
-    } else if (e.kind === 'backend') {
-      failChatLifecycle('Backend error');
     } else {
-      failChatLifecycle('Network error');
+      assistant.response_status = responseStarted ? 'interrupted' : 'failed';
+      failChatLifecycle(chatFailureLabel(e, responseStarted, Boolean(assistant.content)));
     }
   } finally {
+    pendingAssistant = null;
     controller = null;
     requestInFlight = false;
     setRequestControls(false);
@@ -637,7 +935,7 @@ function renderFamilies() {
   const box = $('#catalog');
   const rows = [...searchRows];
   if ($('#sortModels').value === 'name') rows.sort((a, b) => a.name.localeCompare(b.name));
-  else rows.sort((a, b) => (b.downloads_value || 0) - (a.downloads_value || 0));
+  else rows.sort((a, b) => (b.downloads_value ?? -1) - (a.downloads_value ?? -1));
 
   if (!rows.length) {
     box.innerHTML = '<div class="empty">No matching Ollama models found. Try another model family name.</div>';
@@ -649,6 +947,10 @@ function renderFamilies() {
     const d = document.createElement('article');
     d.className = 'family';
     d.innerHTML = `<div class="family-summary"><div><h3>${esc(m.name)}</h3><div class="chips">${(m.capabilities || []).map((c) => `<span class="chip">${esc(c)}</span>`).join('')}</div><p>${esc(m.description || 'Ollama model family')}</p><div class="meta">${m.downloads ? `Downloads: ${esc(m.downloads)}` : ''}${m.updated ? ` · Updated ${esc(m.updated)}` : ''}</div></div><button class="details">Show variants</button></div><div class="variants" hidden></div>`;
+    const details = d.querySelector('.meta');
+    if (!m.downloads) details.append(' · Downloads unavailable');
+    if (m.parameters?.length) details.append(' · Parameter sizes ' + m.parameters.join(', '));
+    if (m.variants != null) details.append(' · ' + m.variants + ' tags');
     d.querySelector('.details').onclick = () => toggleDetail(m, d);
     box.appendChild(d);
   });
@@ -666,76 +968,255 @@ async function toggleDetail(m, card) {
   area.hidden = false;
   btn.textContent = 'Hide variants';
   if (area.dataset.loaded) return;
-  area.innerHTML = '<div class="meta" style="padding:14px 0">Loading published Ollama variants…</div>';
+  area.innerHTML = '<div class="meta variants-message">Loading published Ollama variants…</div>';
 
   try {
     const x = await j(`/api/catalog/model/${encodeURIComponent(m.name)}`);
     const variants = $('#localOnly').checked ? x.local_variants : x.variants;
     area.innerHTML = '';
     if (!variants.length) {
-      area.innerHTML = '<div class="meta" style="padding:14px 0">No locally downloadable variants with published size were found.</div>';
+      area.innerHTML = '<div class="meta variants-message">No locally downloadable variants with published size were found.</div>';
       return;
     }
     variants.forEach((v) => area.appendChild(variantRow(v)));
     area.dataset.loaded = '1';
   } catch (e) {
-    area.innerHTML = `<div class="meta" style="padding:14px 0">Could not load variants: ${esc(e.message)}</div>`;
+    area.innerHTML = `<div class="meta variants-message">Could not load variants: ${esc(e.message)}</div>`;
   }
 }
 
 function variantRow(v) {
   const row = document.createElement('div');
   row.className = 'variant';
-  const isInstalled = installed.has(v.tag);
+  const localSize = installedSizes.get(modelInventoryKey(v.tag));
+  const isInstalled = installed.has(v.tag) || installedSizes.has(modelInventoryKey(v.tag));
   row.innerHTML = `<div class="variant-name">${esc(v.tag)}</div><div>${esc(v.size)}</div><div>${esc(v.context)} context</div><div>${esc(v.input)}</div><div>${isInstalled ? '<span class="installed">✓ Installed</span>' : v.local ? '<button class="pull">Download</button>' : '<span class="meta">Cloud / unavailable locally</span>'}</div><div class="progress"><div class="bar"></div></div><div class="meta ptext">${esc(v.updated || '')}</div>`;
+  if (localSize && row.querySelector('.ptext')) row.querySelector('.ptext').textContent = 'Installed size ' + formatBytes(localSize);
   const b = row.querySelector('.pull');
-  if (b) b.onclick = () => pull(v.tag, row);
+  if (b) b.onclick = () => pull(v.tag, row, v.size);
   return row;
 }
 
-async function pull(name, row) {
+function modelInventoryKey(name) {
+  const parts = String(name || '').split('/');
+  const modelTag = parts.pop().split(':');
+  const namespace = parts.pop() || 'library';
+  const host = parts.pop() || 'registry.ollama.ai';
+  return `${host.toLowerCase()}/${namespace.toLowerCase()}/${modelTag[0].toLowerCase()}:${modelTag[1] || 'latest'}`;
+}
+
+function downloadFailureMessage(event) {
+  const messages = {
+    download_disk_full: 'The model drive is full. Free disk space on that drive, then retry.',
+    download_permission_denied: 'Ollama cannot write to its model directory. Check its permissions, then retry.',
+    download_access_denied: 'Ollama could not access this model. Check the model name and registry access.',
+    download_not_found: 'The model or tag was not found. Choose an available variant.',
+    download_network_error: 'The download connection failed. Check the network and Ollama, then retry.',
+    download_interrupted: 'The download connection was interrupted. Check the network and Ollama, then retry.',
+    download_incomplete: 'The download ended before completion. Check the connection and retry.',
+    download_verification_failed: 'Completion could not be verified. Check Ollama and retry to verify the model.',
+    download_model_missing: 'The requested model is not installed. Check Ollama logs and retry.',
+    download_invalid_stream: 'Ollama returned invalid download progress. Check Ollama and retry.',
+  };
+  if (messages[event.code]) return messages[event.code];
+  // Also recognize older backends' raw error events, without displaying them.
+  if (/disk full|no space left|not enough space/i.test(String(event.error))) return messages.download_disk_full;
+  return 'Ollama could not finish the download. Check Ollama logs and retry.';
+}
+
+async function pull(name, row, publishedSize = 'Unknown') {
+  const key = modelInventoryKey(name);
+  if (activeDownloads.has(key)) return;
   const b = row.querySelector('.pull');
   const bar = row.querySelector('.bar');
   const txt = row.querySelector('.ptext');
-  b.disabled = true;
+  const originalClick = b.onclick;
+  const downloadController = new AbortController();
+  activeDownloads.set(key, downloadController);
+  let approval;
+  try {
+    approval = await confirmModelDownload(name, publishedSize);
+    if (!approval) {
+      activeDownloads.delete(key);
+      return;
+    }
+  } catch {
+    activeDownloads.delete(key);
+    txt.textContent = 'Could not review the download. Retry after checking Workbench.';
+    return;
+  }
+  let reader;
+  let complete = false;
+  b.disabled = false;
+  b.textContent = 'Cancel';
+  b.onclick = () => {
+    downloadController.abort();
+    b.disabled = true;
+    txt.textContent = 'Cancelling download…';
+  };
+  bar.style.width = '0%';
   txt.textContent = 'Starting download…';
 
   try {
+    const csrfToken = await getLocalCsrfToken(downloadController.signal);
     const r = await fetch('/api/pull', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name }),
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': csrfToken },
+      body: JSON.stringify({ name, informed: true, ...approval }),
+      signal: downloadController.signal,
     });
-    if (!r.ok) throw new Error(await r.text());
+    if (!r.ok) {
+      if (r.status === 403) {
+        localCsrfToken = '';
+        throw new Error('The local session expired or was rejected. Retry to establish a new session.');
+      }
+      if (r.status === 409) {
+        const result = await r.json();
+        throw new Error(typeof result.detail === 'string' ? result.detail : 'The download is blocked.');
+      }
+      throw new Error(r.status === 400 || r.status === 422
+        ? 'The model name or tag is invalid. Choose an available variant.'
+        : 'The Workbench download request failed. Check the backend and Ollama, then retry.');
+    }
+    if (!r.body) throw new Error('The download response is missing. Check the backend and retry.');
 
-    const rd = r.body.getReader();
-    const dec = new TextDecoder();
+    reader = r.body.getReader();
+    const dec = new TextDecoder('utf-8', { fatal: true });
     let buf = '';
+    let verifiedTerminal = false;
+    function progress(line) {
+      if (!line.trim()) return;
+      let event;
+      try { event = JSON.parse(line); } catch {
+        throw new Error('The download progress was incomplete or invalid. Retry the download.');
+      }
+      if (!event || typeof event !== 'object' || Array.isArray(event)) {
+        throw new Error('The download progress was invalid. Retry the download.');
+      }
+      if (event.error) throw new Error(downloadFailureMessage(event));
+      if (event.status === 'success') {
+        if (event.verified !== true || modelInventoryKey(event.name) !== key) {
+          throw new Error('Download completion was not verified by Workbench. Retry using the current backend.');
+        }
+        verifiedTerminal = true;
+        txt.textContent = 'Verifying installed model…';
+      } else {
+        if (verifiedTerminal || typeof event.status !== 'string' || !event.status) {
+          throw new Error('The download progress was invalid. Retry the download.');
+        }
+        txt.textContent = event.status;
+        if (Number.isFinite(event.total) && event.total > 0 && Number.isFinite(event.completed)) {
+          bar.style.width = `${Math.max(0, Math.min(100, Math.round((event.completed / event.total) * 100)))}%`;
+        }
+      }
+    }
     while (true) {
-      const { value, done } = await rd.read();
+      const { value, done } = await reader.read();
       if (done) break;
       buf += dec.decode(value, { stream: true });
       const lines = buf.split('\n');
       buf = lines.pop();
-      for (const line of lines) {
-        if (!line) continue;
-        const x = JSON.parse(line);
-        txt.textContent = x.status || 'Downloading…';
-        if (x.total && x.completed) bar.style.width = `${Math.round((x.completed / x.total) * 100)}%`;
-      }
+      lines.forEach(progress);
     }
+    buf += dec.decode();
+    if (buf.trim()) progress(buf);
+    if (!verifiedTerminal) throw new Error('The download ended before verified completion. Check Ollama and retry.');
+    const inventory = await loadModels({ signal: downloadController.signal });
+    if (!inventory.some((model) => modelInventoryKey(model.name || model.model) === key)) {
+      throw new Error('The requested model is not installed. Check Ollama logs and retry.');
+    }
+    if (downloadController.signal.aborted) throw new DOMException('Cancelled', 'AbortError');
 
+    complete = true;
     txt.textContent = 'Installed successfully.';
     bar.style.width = '100%';
-    await loadModels();
     b.replaceWith(Object.assign(document.createElement('span'), {
       className: 'installed',
       textContent: '✓ Installed',
     }));
   } catch (e) {
-    txt.textContent = `Download failed: ${e.message}`;
+    if (downloadController.signal.aborted || e.name === 'AbortError') {
+      txt.textContent = 'Download cancelled. Ollama may retain partial data; Retry when ready.';
+    } else if (e instanceof TypeError) {
+      txt.textContent = 'Download connection failed or was interrupted. Check the network and Workbench, then retry.';
+    } else {
+      txt.textContent = `Download failed: ${e.message}`;
+    }
+    bar.style.width = '0%';
+  } finally {
+    if (!complete) downloadController.abort();
+    if (reader) {
+      try { await reader.cancel(); } catch { /* The connection may already be closed. */ }
+      try { reader.releaseLock(); } catch { /* Keep Retry available after a failed reader. */ }
+    }
+    activeDownloads.delete(key);
+    b.onclick = originalClick;
+    b.textContent = 'Retry';
     b.disabled = false;
   }
+}
+
+async function confirmModelDownload(name, publishedSize) {
+  const dialog = $('#pullDialog');
+  if (dialog.open) return false;
+  const details = $('#pullDialogDetails');
+  const confirm = $('#pullDialogConfirm');
+  const terms = $('#pullDialogTerms');
+  const request = new AbortController();
+  const contextLength = state.settings.context_length || 4096;
+  let approval = null;
+  details.textContent = 'Checking storage and hardware for ' + name + '…';
+  dialog.returnValue = 'cancel';
+  confirm.disabled = true;
+  terms.hidden = true;
+  const decision = new Promise(resolve => dialog.addEventListener('close', () => {
+    request.abort();
+    resolve(dialog.returnValue === 'download' && !confirm.disabled ? approval : null);
+  }, { once: true }));
+  dialog.showModal();
+  async function review() {
+    try {
+      const signal = request.signal;
+      const csrf = await getLocalCsrfToken(signal);
+      const response = await fetch('/api/pull/preview', {
+        method: 'POST', credentials: 'same-origin', signal,
+        headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': csrf },
+        body: JSON.stringify({ name, context_length: contextLength }),
+      });
+      if (response.status === 403) localCsrfToken = '';
+      if (!response.ok) throw new Error('Download review unavailable');
+      const info = await response.json();
+      if (signal.aborted) return;
+      const estimated = info.estimated_bytes
+        ? (info.estimated_bytes / 1e9).toFixed(2) + ' GB (decimal estimate)'
+        : publishedSize === 'Unknown' ? 'Unknown' : publishedSize + ' (published estimate)';
+      const lines = [
+        name,
+        'Estimated download: ' + estimated,
+        'Configured storage: ' + (info.configured_path || 'Unknown'),
+        info.effective_path ? 'Effective storage: ' + info.effective_path : 'Effective storage is unknown. Check the running Ollama service’s model drive before continuing.',
+        'Free space on effective drive: ' + (formatBytes(info.free_bytes) || 'Unknown'),
+        info.reason || 'Hardware suitability is unknown.',
+      ];
+      details.replaceChildren(...lines.map(line => {
+        const paragraph = document.createElement('p');
+        paragraph.textContent = line;
+        return paragraph;
+      }));
+      if (info.model_card) {
+        terms.href = info.model_card;
+        terms.hidden = false;
+      }
+      approval = typeof info.confirmation === 'string'
+        ? { confirmation: info.confirmation, context_length: contextLength } : null;
+      confirm.disabled = info.blocked === true || !approval;
+    } catch {
+      if (!request.signal.aborted) details.textContent = 'Could not review this model. Close and retry before downloading.';
+    }
+  }
+  void review();
+  return decision;
 }
 
 function esc(s) {
@@ -970,6 +1451,7 @@ $$('.nav').forEach((button) => {
 
 $('#send').onclick = send;
 $('#stop').onclick = stopChat;
+$('#startOllama').onclick = startOllama;
 $('#prompt').onkeydown = (e) => {
   if (e.key === 'Enter' && !e.shiftKey) {
     e.preventDefault();
@@ -1010,12 +1492,38 @@ $('#modelSelect').onchange = () => {
 
 $('#temp').oninput = (e) => { $('#tempVal').textContent = e.target.value; };
 $('#saveSettings').onclick = () => {
-  state.settings = {
+  const optional = (id) => $(id).value === '' ? null : Number($(id).value);
+  if (!$('#inferenceMaxTokens').checkValidity() || !$('#inferenceKeepAlive').checkValidity()) {
+    $('#inferenceSettingsStatus').textContent = 'Use whole numbers in the indicated ranges.';
+    return;
+  }
+  state.settings = normalizeInference({
     system: $('#system').value,
     temperature: +$('#temp').value,
-  };
+    context_length: optional('#inferenceContext'),
+    max_tokens: optional('#inferenceMaxTokens'),
+    keep_alive_seconds: optional('#inferenceKeepAlive'),
+  });
   localStorage.setItem(SETTINGS_KEY, JSON.stringify(state.settings));
+  $('#inferenceSettingsStatus').textContent = 'Settings saved for the next response.';
+  showRuntimeContext();
 };
+
+$('#resetInference').onclick = () => {
+  state.settings = normalizeInference({});
+  localStorage.setItem(SETTINGS_KEY, JSON.stringify(state.settings));
+  showInferenceSettings();
+  showRuntimeContext();
+  $('#inferenceSettingsStatus').textContent = 'Default settings restored.';
+};
+
+window.addEventListener('pagehide', () => {
+  if (pendingAssistant?.response_status === 'streaming') {
+    pendingAssistant.response_status = 'stopped';
+    controller?.abort();
+    saveWorkspace();
+  }
+});
 
 $('#searchForm').onsubmit = (e) => {
   e.preventDefault();
@@ -1058,12 +1566,8 @@ window.addEventListener('resize', closeContextMenu);
 $('#sidebarWorkspace').addEventListener('scroll', closeContextMenu);
 
 if (localStorage.getItem(DARK_KEY) === 'true') document.body.classList.add('dark');
-$('#system').value = state.settings.system;
-$('#temp').value = state.settings.temperature;
-$('#tempVal').textContent = state.settings.temperature;
+showInferenceSettings();
 
 render();
 renderSidebar();
-health().then(loadModels).catch(() => {
-  $('#statusText').textContent = 'Backend/Ollama unavailable';
-});
+refreshOllamaStatus();

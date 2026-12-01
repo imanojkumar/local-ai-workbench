@@ -1,0 +1,30 @@
+name: Curated source review
+on:
+  workflow_dispatch:
+    inputs:
+      public_base:
+        description: Verified public Git base commit
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  inspect:
+    if: github.ref == 'refs/heads/main'
+    environment: public-source-review
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify current source and newly reachable commits
+        shell: pwsh
+        env:
+          REVIEWED_HASHES: ${{ vars.PUBLIC_PATH_HASHES_JSON }}
+          PUBLIC_BASE: ${{ inputs.public_base }}
+        run: |
+          if ([string]::IsNullOrWhiteSpace($env:REVIEWED_HASHES)) { throw 'Supply the owner-reviewed path and hash manifest' }
+          $manifest = "$env:RUNNER_TEMP/workbench-reviewed-source.json"
+          [IO.File]::WriteAllText($manifest,$env:REVIEWED_HASHES)
+          python -B scripts/check_publication.py $manifest . --public-base $env:PUBLIC_BASE

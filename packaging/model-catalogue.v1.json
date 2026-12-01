@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "version": "2026-12-01.1",
+  "source": "Workbench-authored guidance. Variant identifiers, licence labels and rounded decimal size estimates were checked against the linked Ollama tag pages.",
+  "models": [
+    {
+      "id": "qwen3:0.6b", "name": "Qwen3 0.6B", "category": "Lightweight and fast",
+      "parameters": "752M", "quantization": "Q4_K_M", "bytes": 523000000, "digest_prefix": "7df6b6e09427",
+      "use": "Try brief questions, outline a draft or shorten a paragraph", "license": "Apache 2.0"
+    },
+    {
+      "id": "gemma3:4b", "name": "Gemma 3 4B", "category": "Balanced everyday assistant",
+      "parameters": "3.88B", "quantization": "Q4_K_M", "bytes": 3400000000, "digest_prefix": "68ceab7e468a",
+      "use": "Ask questions about supplied text, revise a draft or summarize notes", "license": "Gemma Terms of Use"
+    },
+    {
+      "id": "deepseek-r1:8b", "name": "DeepSeek-R1 8B", "category": "Advanced reasoning",
+      "parameters": "8.19B", "quantization": "Q4_K_M", "bytes": 5200000000, "digest_prefix": "6995872bfe4c",
+      "use": "Explore a calculation or break a question into several steps", "license": "MIT"
+    },
+    {
+      "id": "qwen2.5-coder:3b", "name": "Qwen2.5-Coder 3B", "category": "Coding and software development",
+      "parameters": "3.09B", "quantization": "Q4_K_M", "bytes": 1900000000, "digest_prefix": "f72c60cabf62",
+      "use": "Ask for an explanation of a code snippet or draft a small change", "license": "Qwen Research License Agreement"
+    },
+    {
+      "id": "qwen2.5:3b", "name": "Qwen2.5 3B", "category": "Multilingual models",
+      "parameters": "3.09B", "quantization": "Q4_K_M", "bytes": 1900000000, "digest_prefix": "357c53fb659c",
+      "use": "Draft or summarize supplied text in the language of your choice", "license": "Qwen Research License Agreement"
+    },
+    {
+      "id": "qwen3-embedding:0.6b", "name": "Qwen3 Embedding 0.6B", "category": "Embedding models",
+      "parameters": "596M", "quantization": "Q8_0", "bytes": 639000000, "digest_prefix": "ac6da0dfba84",
+      "use": "Create text vectors for a separate retrieval workflow", "license": "See model card", "embedding": true
+    }
+  ]
+}

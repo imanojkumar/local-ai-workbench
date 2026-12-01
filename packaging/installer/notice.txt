@@ -1,0 +1,9 @@
+Local AI Workbench — Windows installer candidate
+
+This prerelease installs the Workbench for the current Windows user and adds its Start Menu shortcut. Use the optional first-run setup to configure Ollama and select local models.
+
+Chat history, projects, and preferences remain in your browser profile at http://127.0.0.1:8000. Workbench configuration and rotating logs are stored in your local Windows profile. Workbench does not send telemetry or hardware inventory.
+
+An approved Ollama prerequisite download contacts the official Ollama release service. Explicit model downloads and catalogue searches can contact Ollama services. Third-party software and each model have their own terms. The offline Quick Start identifies the included dependency notices and the available configuration and uninstall options.
+
+This candidate is unsigned. Review its published engineering checksum and use your normal Windows security policy.

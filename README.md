@@ -1,44 +1,24 @@
-# Local AI Workbench V1.2
+# Local AI Workbench V1.0
 
-A local-first single-page chat application using **Vanilla HTML/CSS/JS → FastAPI → Ollama**.
+**Your AI. Your Hardware. Your Data.**
 
-## V1.2
-- Persistent multi-conversation chat history stored locally in the browser.
-- Sidebar organization with **Pinned**, **Projects**, and **Recent** chats.
-- Rename, pin/unpin, move-to-project, and delete actions for saved conversations.
-- Project creation, rename, collapse/expand, and safe deletion that returns chats to Recent.
-- Search across saved chat titles.
-- Automatic migration of the previous single-chat `lai.messages` history into the new workspace store.
-- Per-conversation model association while system prompt and temperature remain global settings.
-- Safe Markdown rendering for assistant responses with DOMPurify sanitization and code-copy controls.
-- Inference lifecycle feedback: Preparing model, Processing prompt, Generating response, TTFT and total elapsed time.
-- App-shell scrolling: browser page stays fixed; Chat, Model Library and Settings scroll independently.
-- Live search of Ollama's public model catalogue with variant discovery and direct local installation.
-- Installed-state detection from local Ollama `/api/tags`; model selector refreshes after installation.
+Local AI Workbench is a Windows desktop interface for running locally installed models with Ollama. It serves a browser interface on loopback and provides a system tray controller. V1.0 is in private release preparation. Public downloads are not available.
+
+- Chat with streaming Markdown, cancel a response, and keep partial text.
+- Organise conversations with projects, pins and search. Chats and preferences belong to the same browser profile and exact origin.
+- Review model size, available memory and disk space in Hardware Advisor. Choose context length and temperature for a compatible model.
+- Browse the online Ollama catalogue deliberately and approve each model pull. Conversations never grant permission to download a model.
 
 ## Run on Windows
-1. Ensure Python and Ollama are installed and Ollama is running.
-2. Double-click `run.bat`.
-3. Open `http://127.0.0.1:8000` (the script opens it automatically).
 
-The pip upgrade notice is informational. V1.2 does not force pip upgrades on startup. Chat history remains browser-local and does not require a database.
+The initial target is Windows 11 x64. Windows 10 compatibility is conditional on later qualification and applicable OS support. Model requirements depend on the exact variant, context length and CPU/GPU configuration. Larger models and longer contexts may need more memory and disk space. Hardware Advisor estimates suitability and cannot guarantee performance.
 
-## Notes
-Ollama does not expose the public website catalogue through the local Ollama API. V1.2 therefore reads public Ollama catalogue/model pages server-side on a best-effort basis. If Ollama changes its public HTML, search/detail parsing may require maintenance. The application never treats unknown-size variants as locally downloadable.
+Both an installer and a portable ZIP are planned. The installer will provide per-user shortcuts. For the portable edition, extract the whole folder and run `LocalAIWorkbench.exe` alongside its bundled files. Use the [installation and troubleshooting guide](product-docs/installation.md) when evaluating an expressly approved build.
 
-## Documentation & Tutorials
+Workbench connects only to a local Ollama endpoint. Source checks cover Ollama 0.40.18 and 0.40.19. Independent qualification is pending. Ollama and model weights are separate. The setup workflow can reuse a compatible running service or help you deliberately obtain the pinned upstream installer. When using your own service, retain responsibility for its bind address, firewall and update configuration.
 
-The complete Local AI Workbench tutorial and project documentation are available on GitHub Pages:
+## Privacy and build
 
-**[Open the Local AI Workbench Tutorial →](https://imanojkumar.github.io/local-ai-workbench/)**
+Use `http://127.0.0.1:8000` consistently for browser-local workspace data. Workbench restricts API calls to the local UI and tray controller. Local inference, catalogue browsing, approved acquisition and external links have different network boundaries. [Privacy](PRIVACY.md) · [Security](SECURITY.md).
 
-The tutorial includes:
-
-- Getting Started
-- Using Chat
-- Model Library
-- Architecture
-- Development Guide
-- Current Limitations
-
-The source documentation is maintained in the [`docs/`](docs/) folder alongside the application code.
+Start with [BUILD.md](BUILD.md) to set up and test from source. See [CONTRIBUTING.md](CONTRIBUTING.md) for development and the proposed contribution process. [Roadmap](ROADMAP.md) describes upcoming qualification work. Third-party libraries, Ollama, and model variants have their own terms. The proposed first-party source licence is subject to approval. [Third-party notices](THIRD_PARTY_NOTICES.txt).

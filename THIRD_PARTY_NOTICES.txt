@@ -1,0 +1,15 @@
+Local AI Workbench third-party notices
+
+Third-party components retain their own terms. Browser bundle versions,
+original upstream sources, integrity values and exact notices are listed
+in frontend/vendor/PROVENANCE.json. This includes DOMPurify, markdown-it
+and the dependencies confirmed in the browser bundle. Exact Windows
+Python wheel inputs are listed in packaging/dependency-provenance.json.
+
+A private Windows build includes an inventory and original notice paths.
+The final artifact-specific notices and source offers require review of
+the actual Python runtime, native libraries, bundled codecs and fonts,
+PyInstaller bootloader, tray library and installer-generated components.
+No release rights are granted by this inventory. Ollama is an external
+dependency and each model variant has separate terms. No Ollama installer
+or model weights are redistributed here.

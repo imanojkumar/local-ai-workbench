@@ -1,0 +1,94 @@
+[
+  {
+    "package": "dompurify",
+    "version": "3.5.0",
+    "license": "MPL-2.0 OR Apache-2.0",
+    "bundle": "dompurify-3.5.0.min.js",
+    "sha256": "f69a46022ab1f53e969c8ebbca98172c8995785a9b3be72ea4a12d25b1a1bf67",
+    "license_file": "dompurify-3.5.0-LICENSE.txt",
+    "license_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "source": "https://registry.npmjs.org/dompurify/-/dompurify-3.5.0.tgz",
+    "npm_integrity": "sha512-LYC0ZkE8P1V42JsRYTwMdme/2ET8SpOc5AA2eOFjP/IadvRd2fwiT4TVz5vkfy0XUx12aS2UaRkTnfVPNOv9vw==",
+    "upstream_release_sha256": "f69a46022ab1f53e969c8ebbca98172c8995785a9b3be72ea4a12d25b1a1bf67",
+    "package_dependency_ranges": {},
+    "packaged_notice_paths": []
+  },
+  {
+    "package": "markdown-it",
+    "version": "14.3.3",
+    "license": "MIT",
+    "bundle": "markdown-it-14.3.3.min.js",
+    "sha256": "494ba53db1aac9f676317dda7062bd9545b5f0bbe3f12b0ab1ab4f813825cfb0",
+    "license_file": "markdown-it-14.3.3-LICENSE.txt",
+    "license_sha256": "792c48c5a849a15fdf9e37e8bcf9e6d1dd13b32b46c642a748a0a46a9919d473",
+    "source": "https://registry.npmjs.org/markdown-it/-/markdown-it-14.3.3.tgz",
+    "npm_integrity": "sha512-L//tDAkjTjJCU6pBUSBTgs3Kg4InVaZuUZog/b6V12UKhcDQ7S78877ibbCanRExwPuYP1CZD7Gd2dxSy1GXRg==",
+    "upstream_release_sha256": null,
+    "package_dependency_ranges": {
+      "argparse": "^2.0.1",
+      "entities": "^4.5.0",
+      "linkify-it": "^5.0.2",
+      "mdurl": "^2.0.0",
+      "punycode.js": "^2.3.1",
+      "uc.micro": "^2.1.0"
+    },
+    "packaged_notice_paths": [],
+    "browser_bundle_dependencies": [
+      {
+        "name": "entities",
+        "tag_lock_version": "4.5.0",
+        "sources_match": true,
+        "license": "BSD-2-Clause",
+        "source": "https://registry.npmjs.org/entities/-/entities-4.5.0.tgz",
+        "npm_integrity": "sha512-V0hjH4dGPh9Ao5p0MoRY6BVqtwCjhz6vI5LT8AJ55H+4g9/4vbHx1I54fS0XuclLhDHArPQCiMjDxjaL8fPxhw==",
+        "license_file": "entities-4.5.0-LICENSE.txt",
+        "license_sha256": "cb992345949ccd6e8394b2cd6c465f7b897c864f845937dbf64e8997f389e164",
+        "compared_files": 4
+      },
+      {
+        "name": "linkify-it",
+        "tag_lock_version": "5.0.2",
+        "sources_match": true,
+        "license": "MIT",
+        "source": "https://registry.npmjs.org/linkify-it/-/linkify-it-5.0.2.tgz",
+        "npm_integrity": "sha512-ONTm2jCMAVZjgQa/Fy1kScXsuOoF5NPTsoFBdE1KVIZ2vAh/r9+Bqo+0jINCBYnavTPQZz38QzFTme79ENoN3Q==",
+        "license_file": "linkify-it-5.0.2-LICENSE.txt",
+        "license_sha256": "95e3f7f0e81e9b4940cdfaa1956aaff5e4dfd2fb1565041e7c78eb9a606f23e3",
+        "compared_files": 2
+      },
+      {
+        "name": "mdurl",
+        "tag_lock_version": "2.0.0",
+        "sources_match": true,
+        "license": "MIT",
+        "source": "https://registry.npmjs.org/mdurl/-/mdurl-2.0.0.tgz",
+        "npm_integrity": "sha512-Lf+9+2r+Tdp5wXDXC4PcIBjTDtq4UKjCPMQhKIuzpJNW0b96kVqSwW0bT7FhRSfmAiFYgP+SCRvdrDozfh0U5w==",
+        "license_file": "mdurl-2.0.0-LICENSE.txt",
+        "license_sha256": "6b6a356c4337e2446841f30f3cdf7e7023af8c5260b5e347c0f987b9f6aa2644",
+        "compared_files": 5
+      },
+      {
+        "name": "punycode.js",
+        "tag_lock_version": "2.3.1",
+        "sources_match": true,
+        "license": "MIT",
+        "source": "https://registry.npmjs.org/punycode.js/-/punycode.js-2.3.1.tgz",
+        "npm_integrity": "sha512-uxFIHU0YlHYhDQtV4R9J6a52SLx28BCjT+4ieh7IGbgwVJWO+km431c4yRlREUAsAmt/uMjQUyQHNEPf0M39CA==",
+        "license_file": "punycode.js-2.3.1-LICENSE.txt",
+        "license_sha256": "483acb265f182907d1caf6cff9c16c96f31325ed23792832cc5d8b12d5f88c8a",
+        "compared_files": 1
+      },
+      {
+        "name": "uc.micro",
+        "tag_lock_version": "2.1.0",
+        "sources_match": true,
+        "license": "MIT",
+        "source": "https://registry.npmjs.org/uc.micro/-/uc.micro-2.1.0.tgz",
+        "npm_integrity": "sha512-ARDJmphmdvUk6Glw7y9DQ2bFkKBHwQHLi2lsaH6PPmz/Ka9sFOBsBluozhDltWmnv9u/cF6Rt87znRTPV+yp/A==",
+        "license_file": "uc.micro-2.1.0-LICENSE.txt",
+        "license_sha256": "483acb265f182907d1caf6cff9c16c96f31325ed23792832cc5d8b12d5f88c8a",
+        "compared_files": 7
+      }
+    ]
+  }
+]
