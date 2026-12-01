@@ -1,0 +1,44 @@
+name: Workbench maintainer advisory review
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 4 * * *"
+permissions:
+  contents: read
+jobs:
+  upstream-and-pinned-dependencies:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Record official upstream releases and advisories
+        run: python3 -B scripts/maintainer_upstream_review.py "$RUNNER_TEMP/workbench-upstream.json"
+      - name: Check exact release-input coordinates
+        if: success() || failure()
+        run: |
+          report="$RUNNER_TEMP/workbench-advisories.json"
+          status=0
+          python3 -B scripts/audit_inputs.py "$report" || status=$?
+          if [ "$status" -eq 1 ] && [ -s "$report" ]; then
+            python3 -m json.tool "$report" >/dev/null
+            echo 'Dependency advisories were recorded for maintainer review.'
+          else
+            exit "$status"
+          fi
+      - name: Write reports to the workflow summary
+        if: always()
+        run: |
+          {
+            for report in workbench-upstream.json workbench-advisories.json; do
+              printf '## %s\n\n' "$report"
+              if [ -s "$RUNNER_TEMP/$report" ]; then
+                printf '\x60\x60\x60json\n'
+                cat "$RUNNER_TEMP/$report"
+                printf '\n\x60\x60\x60\n\n'
+              else
+                printf 'Report unavailable. See the corresponding step for details.\n\n'
+              fi
+            done
+          } >> "$GITHUB_STEP_SUMMARY"
